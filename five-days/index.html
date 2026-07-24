@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Five Days</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#12141c">
+
+<meta property="og:title" content="Five Days">
+<meta property="og:description" content="A private countdown, just for us.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Five Days">
+<meta name="twitter:description" content="A private countdown, just for us.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Karla:wght@400;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="gate" class="gate">
+  <div class="gate-inner">
+    <p class="mono eyebrow">five days &middot; one word</p>
+    <h1 class="gate-title">Say it.</h1>
+    <div class="gate-row">
+      <label class="sr-only" for="pass">Passphrase</label>
+      <input id="pass" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="&nbsp;">
+      <button id="gate-go" type="button">Open</button>
+    </div>
+    <p id="gate-msg" class="mono gate-msg" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<main id="room" class="room" hidden>
+
+  <header class="head">
+    <div class="clocks mono">
+      <div class="clock"><span id="her-time">--:--</span><span class="clock-label" id="her-label">her</span></div>
+      <div class="clock-sep" aria-hidden="true"></div>
+      <div class="clock"><span id="your-time">--:--</span><span class="clock-label" id="your-label">you</span></div>
+    </div>
+    <h1 class="title">Five days<br><em>of exposures</em></h1>
+    <p class="dek">One opens every morning. Leave me a photo in each and I'll leave you one back.</p>
+  </header>
+
+  <div id="strip" class="strip"></div>
+
+  <footer class="foot">
+    <p class="mono foot-label">back in your time zone in</p>
+    <p id="countdown" class="mono countdown">--</p>
+  </footer>
+
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
