@@ -23,7 +23,7 @@ export const CONFIG = {
 
   // When you land back. Used for the countdown at the bottom.
   // TODO: confirm the actual landing time — this keeps the old placeholder time (21:40).
-  returnAt: "2026-08-01T21:40:00+08:00",
+  returnAt: "2026-07-31T21:40:00+08:00",
 
   // Clocks. Use IANA timezone names.
   herZone:  { label: "her", tz: "Asia/Singapore" },
