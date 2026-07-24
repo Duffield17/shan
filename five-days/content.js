@@ -39,36 +39,30 @@ export const CONFIG = {
   days: [
     {
       title: "Day one",
-      note: `Replace this with a real note.
-
-Long enough that she has to sit down for it. This is the one that sets the tone, so make it the sincere one — the jokes have four more days to land.`,
+      note: `Hey shan i hope ur not missing me too much! i assure u im doing very well!  I know u know how to take care of urself but dont forget the water! hope work wasnt too rough for u , take this week for urself okay? ik u gotta lock in for the report, dont forget to ask me also, will help in any way i can. ill send u lots of pics yah... lmk if u have anything uw to buy over thr. ill keep a look out for solomons and other things!`,
       // Optional: an audio file you drop next to index.html. Delete the line if unused.
       audio: null,
     },
     {
       title: "Day two",
-      note: `Shorter. Funnier. Tell her the dumbest thing that's happened to you so far.`,
+      note: `babes like ill be sure to have fun over here! Yummy snacks WILL be brought back for u so sit tight and enjoy it!!!drink lots of water okay? MUAH`,
       audio: null,
     },
     {
       title: "Day three",
-      note: `Midpoint. This is the day it starts to drag for her, so this is where the voice memo goes.
-
-Record it on your phone, save it as day3.m4a next to this file, and set audio below.`,
+      note: `Hope everythings going well on ur end! ill be sure to try and take lots of bubbles for u!!`,
       audio: null, // e.g. "day3.m4a"
     },
     {
       title: "Day four",
-      note: `Ask her something and make her answer it. Not "how are you" — something she'd have to think about.
+      note: `LMK if theres anything uw to get cuz ill be back soon! cant wait to see u XOXO
 
-Tell her to screenshot the answer and send it to you.`,
+lots of hugs n kisses for u soooon`,
       audio: null,
     },
     {
       title: "Day five",
-      note: `What you're doing the second you land. Be specific. Names of places, times, what she should wear.
-
-End it here, don't trail off.`,
+      note: `im landing and ill make sure to meet u reallll sooon bubbssss MUAH`,
       audio: null,
     },
   ],
