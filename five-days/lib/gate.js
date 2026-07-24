@@ -6,6 +6,9 @@ export function initGate(CONFIG, onUnlock){
   let tries = 0;
   const gate = $("#gate");
   const passInput = $("#pass");
+  const answers = [].concat(CONFIG.passphrase).map(norm);
+
+  $(".gate-title").textContent = CONFIG.question;
 
   function unlock(){
     gate.style.transition = "opacity .5s";
@@ -17,13 +20,13 @@ export function initGate(CONFIG, onUnlock){
   function tryPass(){
     const val = norm(passInput.value);
     if (!val) return;
-    if (val === norm(CONFIG.passphrase)) { unlock(); return; }
+    if (answers.includes(val)) { unlock(); return; }
     tries++;
     const box = $(".gate-inner");
     box.classList.remove("shake");
     void box.offsetWidth;
     box.classList.add("shake");
-    $("#gate-msg").textContent = tries >= 2 ? CONFIG.hint : "not it. think older.";
+    $("#gate-msg").textContent = tries <= CONFIG.teases.length ? CONFIG.teases[tries - 1] : CONFIG.hint;
     passInput.select();
   }
   $("#gate-go").addEventListener("click", tryPass);

@@ -4,10 +4,19 @@
 // ============================================================
 export const CONFIG = {
 
-  // The passphrase. Case and spaces don't matter.
-  passphrase: "our thing",
-  // Shown after two wrong tries.
-  hint: "you said it at the bus stop and i haven't let it go since",
+  // The gate asks a question instead of a plain password.
+  question: "What's our comfort meal?",
+  // Any of these count as correct. Case and spaces don't matter.
+  passphrase: ["hotpot", "salmon", "cai fan"],
+  // Wrong tries cycle through these in order, teasing her a little each
+  // time, before falling back to the hint below for good.
+  teases: [
+    "wrong. and you know this one.",
+    "still wrong. i'm a little concerned, honestly.",
+    "okay, last tease before i just tell you.",
+  ],
+  // Shown once she's burned through all the teases above.
+  hint: "the thing we order when neither of us can be bothered to decide",
 
   // First full day you're away. Format: YYYY-MM-DD (her local date).
   tripStart: "2026-08-03",
