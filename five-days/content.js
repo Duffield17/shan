@@ -26,7 +26,7 @@ export const CONFIG = {
 
   // Clocks. Use IANA timezone names.
   herZone:  { label: "her", tz: "Asia/Singapore" },
-  yourZone: { label: "you", tz: "Asia/Seoul" },
+  yourZone: { label: "you", tz: "Asia/Ho_Chi_Minh" },
 
   // Shown on a locked day when she taps it anyway.
   nags: [
@@ -72,6 +72,6 @@ lots of hugs n kisses for u soooon`,
   // that uploaded them. Fill these in and you actually see each other's.
   // Setup is in SETUP.sql — takes about ten minutes.
   supabaseUrl: "",
-  supabaseKey: "",
+  supabaseKey: "sb_publishable_x8TopYdFV9LkOZK_sC5xsw_qLJt40Uc",
   bucket: "moments",
 };
