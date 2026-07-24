@@ -19,7 +19,9 @@ export const CONFIG = {
   hint: "the thing we order when neither of us can be bothered to decide",
 
   // First full day you're away. Format: YYYY-MM-DD (her local date).
-  tripStart: "2026-07-27",
+  // TEMP: pulled back to today so all 5 days are unlocked for testing.
+  // Revert to "2026-07-27" before the actual trip.
+  tripStart: "2026-07-18",
 
   // When you land back. Used for the countdown at the bottom.
   // TODO: confirm the actual landing time — this keeps the old placeholder time (21:40).
