@@ -6,9 +6,10 @@ export function initGate(CONFIG, onUnlock){
   let tries = 0;
   const gate = $("#gate");
   const passInput = $("#pass");
-  const answers = [].concat(CONFIG.passphrase).map(norm);
+  const picked = CONFIG.questions[Math.floor(Math.random() * CONFIG.questions.length)];
+  const answers = picked.answers.map(norm);
 
-  $(".gate-title").textContent = CONFIG.question;
+  $(".gate-title").textContent = picked.question;
 
   function unlock(){
     gate.style.transition = "opacity .5s";
@@ -26,7 +27,7 @@ export function initGate(CONFIG, onUnlock){
     box.classList.remove("shake");
     void box.offsetWidth;
     box.classList.add("shake");
-    $("#gate-msg").textContent = tries <= CONFIG.teases.length ? CONFIG.teases[tries - 1] : CONFIG.hint;
+    $("#gate-msg").textContent = tries <= picked.teases.length ? picked.teases[tries - 1] : picked.hint;
     passInput.select();
   }
   $("#gate-go").addEventListener("click", tryPass);

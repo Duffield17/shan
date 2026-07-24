@@ -4,24 +4,56 @@
 // ============================================================
 export const CONFIG = {
 
-  // The gate asks a question instead of a plain password.
-  question: "What's our comfort meal?",
-  // Any of these count as correct. Case and spaces don't matter.
-  passphrase: ["hotpot", "salmon", "cai fan"],
-  // Wrong tries cycle through these in order, teasing her a little each
-  // time, before falling back to the hint below for good.
-  teases: [
-    "wrong. and you know this one.",
-    "still wrong. i'm a little concerned, honestly.",
-    "okay, last tease before i just tell you.",
+  // The gate picks one of these questions at random every time the page
+  // loads. Case and spaces don't matter on answers, and you can list more
+  // than one acceptable answer per question. Wrong tries cycle through
+  // that question's teases in order, then fall back to its hint for good.
+  // Add or remove questions freely — just copy the shape of one.
+  questions: [
+    {
+      question: "Where did we have our first kiss?",
+      answers: ["bench", "void deck"],
+      teases: [
+        "wrong. we were literally sitting there.",
+        "still wrong, and honestly a little offended.",
+        "last try — ground floor, under the block, on a bench.",
+      ],
+      hint: "downstairs, under the block, on that bench",
+    },
+    {
+      question: "Who spotted us when we were on our first hangout?",
+      answers: ["hui en"],
+      teases: [
+        "wrong.",
+        "still wrong. she saw everything and told everyone.",
+        "one more try before i just say the name.",
+      ],
+      hint: "her name starts with H, and she never let either of us live it down",
+    },
+    {
+      question: "Kick life in the?",
+      answers: ["butt"],
+      teases: [
+        "wrong.",
+        "still wrong, come on, you say this one all the time.",
+        "last try — it's a body part, and it's the punchline.",
+      ],
+      hint: "it's the phrase you say right before you actually do something about it",
+    },
+    {
+      question: "Where are we going next May?",
+      answers: ["korea"],
+      teases: [
+        "wrong.",
+        "still wrong. we already half-planned this one.",
+        "last one — think passport, think next spring.",
+      ],
+      hint: "the country, not the city",
+    },
   ],
-  // Shown once she's burned through all the teases above.
-  hint: "the thing we order when neither of us can be bothered to decide",
 
   // First full day you're away. Format: YYYY-MM-DD (her local date).
-  // TEMP: pulled back to today so all 5 days are unlocked for testing.
-  // Revert to "2026-07-27" before the actual trip.
-  tripStart: "2026-07-18",
+  tripStart: "2026-07-27",
 
   // When you land back. Used for the countdown at the bottom.
   // TODO: confirm the actual landing time — this keeps the old placeholder time (21:40).
