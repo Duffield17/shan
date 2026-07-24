@@ -19,10 +19,11 @@ export const CONFIG = {
   hint: "the thing we order when neither of us can be bothered to decide",
 
   // First full day you're away. Format: YYYY-MM-DD (her local date).
-  tripStart: "2026-08-03",
+  tripStart: "2026-07-27",
 
   // When you land back. Used for the countdown at the bottom.
-  returnAt: "2026-08-08T21:40:00+08:00",
+  // TODO: confirm the actual landing time — this keeps the old placeholder time (21:40).
+  returnAt: "2026-08-01T21:40:00+08:00",
 
   // Clocks. Use IANA timezone names.
   herZone:  { label: "her", tz: "Asia/Singapore" },
@@ -71,7 +72,7 @@ lots of hugs n kisses for u soooon`,
   // Leave both blank and photos still work, but only on the phone
   // that uploaded them. Fill these in and you actually see each other's.
   // Setup is in SETUP.sql — takes about ten minutes.
-  supabaseUrl: "",
+  supabaseUrl: "https://kbrnsdrmjnkagrweetyh.supabase.co",
   supabaseKey: "sb_publishable_x8TopYdFV9LkOZK_sC5xsw_qLJt40Uc",
   bucket: "moments",
 };
