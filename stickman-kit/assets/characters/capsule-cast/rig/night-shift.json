@@ -1,0 +1,232 @@
+{
+  "name": "Night-shift",
+  "id": "night-shift",
+  "tagline": "Slouched, sleepy eyes, hoodie up, always holding a phone. Drops it when startled.",
+  "canvas": {
+    "width": 300,
+    "height": 600,
+    "ground_y": 560,
+    "units": "px"
+  },
+  "scale": 1,
+  "style": {
+    "body": "#ECEFF1",
+    "ink": "#1A2026",
+    "torso": "#A8B8C6",
+    "sleeve": "#A8B8C6",
+    "torso_width": 56,
+    "upper_limb_width": 24,
+    "lower_limb_width": 22,
+    "head_radius": 40,
+    "eyes_default": "sleepy",
+    "eyes_startled": "wide",
+    "shoe": null,
+    "colors": {
+      "signature": "#A8B8C6",
+      "accent": "#E0A458 (phone screen)"
+    }
+  },
+  "bones": {
+    "torso": [
+      "neck",
+      "hip"
+    ],
+    "head": [
+      "neck",
+      "head"
+    ],
+    "upperArmBack": [
+      "shoulder",
+      "elbowBack"
+    ],
+    "forearmBack": [
+      "elbowBack",
+      "handBack"
+    ],
+    "upperArmFront": [
+      "shoulder",
+      "elbowFront"
+    ],
+    "forearmFront": [
+      "elbowFront",
+      "handFront"
+    ],
+    "thighBack": [
+      "hip",
+      "kneeBack"
+    ],
+    "shinBack": [
+      "kneeBack",
+      "footBack"
+    ],
+    "thighFront": [
+      "hip",
+      "kneeFront"
+    ],
+    "shinFront": [
+      "kneeFront",
+      "footFront"
+    ]
+  },
+  "poses": {
+    "idle": {
+      "facing": "front",
+      "joints": {
+        "head": [
+          150,
+          104
+        ],
+        "neck": [
+          150,
+          150
+        ],
+        "shoulder": [
+          150,
+          166
+        ],
+        "hip": [
+          150,
+          320
+        ],
+        "elbowBack": [
+          118,
+          250
+        ],
+        "handBack": [
+          116,
+          318
+        ],
+        "elbowFront": [
+          184,
+          262
+        ],
+        "handFront": [
+          164,
+          212
+        ],
+        "kneeBack": [
+          132,
+          440
+        ],
+        "footBack": [
+          124,
+          560
+        ],
+        "kneeFront": [
+          168,
+          440
+        ],
+        "footFront": [
+          176,
+          560
+        ]
+      }
+    },
+    "walking": {
+      "facing": "right",
+      "joints": {
+        "head": [
+          178,
+          108
+        ],
+        "neck": [
+          168,
+          150
+        ],
+        "shoulder": [
+          164,
+          166
+        ],
+        "hip": [
+          150,
+          320
+        ],
+        "elbowBack": [
+          126,
+          234
+        ],
+        "handBack": [
+          104,
+          300
+        ],
+        "elbowFront": [
+          186,
+          236
+        ],
+        "handFront": [
+          218,
+          294
+        ],
+        "kneeBack": [
+          128,
+          440
+        ],
+        "footBack": [
+          98,
+          560
+        ],
+        "kneeFront": [
+          186,
+          428
+        ],
+        "footFront": [
+          216,
+          556
+        ]
+      }
+    },
+    "startled": {
+      "facing": "front",
+      "joints": {
+        "head": [
+          128,
+          104
+        ],
+        "neck": [
+          138,
+          150
+        ],
+        "shoulder": [
+          140,
+          164
+        ],
+        "hip": [
+          156,
+          324
+        ],
+        "elbowBack": [
+          96,
+          118
+        ],
+        "handBack": [
+          82,
+          58
+        ],
+        "elbowFront": [
+          190,
+          116
+        ],
+        "handFront": [
+          216,
+          60
+        ],
+        "kneeBack": [
+          130,
+          442
+        ],
+        "footBack": [
+          110,
+          560
+        ],
+        "kneeFront": [
+          186,
+          440
+        ],
+        "footFront": [
+          208,
+          560
+        ]
+      }
+    }
+  }
+}

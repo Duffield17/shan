@@ -1,0 +1,238 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "scenes": {
+    "apartment": {
+      "layers": [
+        "scenes/apartment/layer-1-far.png",
+        "scenes/apartment/layer-2-mid.png",
+        "scenes/apartment/layer-3-near.png",
+        "scenes/apartment/layer-4-lighting.png"
+      ],
+      "composite": "scenes/apartment/composite.png",
+      "accent": "#E0A458",
+      "stage_y": {
+        "floor": 1660
+      },
+      "marks": {
+        "couch": [
+          140,
+          1660
+        ],
+        "lamp": [
+          373,
+          1660
+        ],
+        "centre": [
+          540,
+          1660
+        ],
+        "window": [
+          815,
+          1660
+        ],
+        "phone_table": [
+          958,
+          1660
+        ]
+      },
+      "exits": {
+        "left_edge": {
+          "x": 20,
+          "to": "street"
+        }
+      },
+      "character_layer": "between layer-2-mid and layer-3-near",
+      "variants": [
+        "apartment-dark",
+        "apartment-green"
+      ]
+    },
+    "apartment-dark": {
+      "layers": [
+        "scenes/apartment-dark/layer-1-far.png",
+        "scenes/apartment-dark/layer-2-mid.png",
+        "scenes/apartment-dark/layer-3-near.png",
+        "scenes/apartment-dark/layer-4-lighting.png"
+      ],
+      "composite": "scenes/apartment-dark/composite.png",
+      "accent": "#E0A458",
+      "stage_y": {
+        "floor": 1660
+      },
+      "marks": {
+        "couch": [
+          140,
+          1660
+        ],
+        "lamp": [
+          373,
+          1660
+        ],
+        "centre": [
+          540,
+          1660
+        ],
+        "window": [
+          815,
+          1660
+        ],
+        "phone_table": [
+          958,
+          1660
+        ]
+      },
+      "exits": {
+        "left_edge": {
+          "x": 20,
+          "to": "street"
+        }
+      },
+      "character_layer": "between layer-2-mid and layer-3-near"
+    },
+    "apartment-green": {
+      "layers": [
+        "scenes/apartment-green/layer-1-far.png",
+        "scenes/apartment-green/layer-2-mid.png",
+        "scenes/apartment-green/layer-3-near.png",
+        "scenes/apartment-green/layer-4-lighting.png"
+      ],
+      "composite": "scenes/apartment-green/composite.png",
+      "accent": "#6EDDB0",
+      "stage_y": {
+        "floor": 1660
+      },
+      "marks": {
+        "couch": [
+          140,
+          1660
+        ],
+        "lamp": [
+          373,
+          1660
+        ],
+        "centre": [
+          540,
+          1660
+        ],
+        "window": [
+          815,
+          1660
+        ],
+        "phone_table": [
+          958,
+          1660
+        ]
+      },
+      "exits": {
+        "left_edge": {
+          "x": 20,
+          "to": "street"
+        }
+      },
+      "character_layer": "between layer-2-mid and layer-3-near"
+    },
+    "street": {
+      "layers": [
+        "scenes/street/layer-1-far.png",
+        "scenes/street/layer-2-mid.png",
+        "scenes/street/layer-3-near.png",
+        "scenes/street/layer-4-lighting.png"
+      ],
+      "composite": "scenes/street/composite.png",
+      "accent": "#E0A458",
+      "stage_y": {
+        "sidewalk": 1330,
+        "road": 1700
+      },
+      "marks": {
+        "lamp": [
+          190,
+          1330
+        ],
+        "store_door": [
+          914,
+          1330
+        ],
+        "mid_road": [
+          540,
+          1700
+        ],
+        "kerb": [
+          540,
+          1420
+        ]
+      },
+      "exits": {
+        "left_edge": {
+          "x": 20,
+          "to": "apartment"
+        },
+        "store_door": {
+          "x": 914,
+          "to": "store"
+        }
+      },
+      "character_layer": "between layer-2-mid and layer-3-near"
+    },
+    "store": {
+      "layers": [
+        "scenes/store/layer-1-far.png",
+        "scenes/store/layer-2-mid.png",
+        "scenes/store/layer-3-near.png",
+        "scenes/store/layer-4-lighting.png"
+      ],
+      "composite": "scenes/store/composite.png",
+      "accent": "#E0A458",
+      "stage_y": {
+        "floor": 1640
+      },
+      "marks": {
+        "entrance": [
+          60,
+          1640
+        ],
+        "counter": [
+          220,
+          1640
+        ],
+        "aisle": [
+          540,
+          1640
+        ],
+        "fridge": [
+          900,
+          1640
+        ],
+        "window_spot": [
+          295,
+          1640
+        ]
+      },
+      "exits": {
+        "left_edge": {
+          "x": 20,
+          "to": "street"
+        }
+      },
+      "character_layer": "between layer-2-mid and layer-3-near"
+    }
+  },
+  "links": [
+    [
+      "apartment",
+      "street"
+    ],
+    [
+      "street",
+      "store"
+    ]
+  ],
+  "notes": {
+    "street": "The store's glass front sits at x 780\u20131060. Characters exit there.",
+    "store": "The window at x 70\u2013520 looks onto the street; the distant figure stands at x 295.",
+    "apartment": "The window at x 640\u2013990 looks onto the street; the distant figure stands at x 815."
+  }
+}

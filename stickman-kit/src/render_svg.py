@@ -33,10 +33,20 @@ class Renderer:
             return grounded_offset(self.sk, pose["angles"], extra)
         return extra
 
-    def _line(self, a, b, color):
+    def width(self, bone):
+        """Stroke width for a bone. 'line' style: one width. 'capsule': chunky tapered limbs."""
+        sk = self.sk
+        if sk.get("style") != "capsule":
+            return sk["stroke_width"]
+        cap = sk["capsule"]
+        if bone in ("torso", "_line"):
+            return cap["torso_width"]
+        return cap["lower_limb_width"] if bone.startswith("lower") else cap["upper_limb_width"]
+
+    def _line(self, a, b, color, bone):
         (x1, y1), (x2, y2) = self.joints[a], self.joints[b]
         return (f'<line x1="{_f(x1)}" y1="{_f(y1)}" x2="{_f(x2)}" y2="{_f(y2)}" '
-                f'stroke="{color}"/>')
+                f'stroke="{color}" stroke-width="{_f(self.width(bone))}"/>')
 
     def _color(self, bone):
         return self.pal.get("far", self.pal["body"]) if bone.endswith("R") else self.pal["body"]
@@ -49,12 +59,13 @@ class Renderer:
             nx, ny = self.joints["neck"]
             fill = self.pal["body"] if sk["head_fill"] else "none"
             body = (f'<line x1="{_f(nx)}" y1="{_f(ny)}" x2="{_f(nx)}" '
-                    f'y2="{_f(hy + sk["head_radius"])}" stroke="{self.pal["body"]}"/>'
+                    f'y2="{_f(hy + sk["head_radius"])}" stroke="{self.pal["body"]}" '
+                    f'stroke-width="{_f(self.width("upperArmL"))}"/>'
                     f'<circle cx="{_f(hx)}" cy="{_f(hy)}" r="{_f(sk["head_radius"])}" '
                     f'fill="{fill}" stroke="{self.pal["body"]}"/>')
             face = "".join(acc.get("head", []))
             return body + (f'<g id="face">{face}</g>' if face else "")
-        return self._line(pivot, end, self._color(name)) + "".join(acc.get(name, []))
+        return self._line(pivot, end, self._color(name), name) + "".join(acc.get(name, []))
 
     def _group(self, name, angles, acc):
         px, py = self.joints[next(b for b in BONES if b[0] == name)[2]]
@@ -63,7 +74,7 @@ class Renderer:
             parts = []
             for item in NEAR_FIRST_ORDER["torso"]:
                 if item == "_line":
-                    parts.append(self._line("hip", "neck", self.pal["body"]))
+                    parts.append(self._line("hip", "neck", self.pal["body"], "torso"))
                 elif item == "accessories":
                     parts.append(f'<g id="accessories">{"".join(acc.get("torso", []))}</g>')
                 else:

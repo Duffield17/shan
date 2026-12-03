@@ -1,0 +1,208 @@
+{
+  "title": "Part 1: The Figure on the Street",
+  "fps": 24,
+  "cast": {
+    "me": {
+      "kind": "kit",
+      "id": "you"
+    },
+    "stranger": {
+      "kind": "capsule",
+      "id": "neighbour"
+    }
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "scene": "apartment",
+      "duration": 5.0,
+      "set": {
+        "showFigure": true
+      },
+      "captions": [
+        [
+          0.2,
+          2.4,
+          "POV: you just got home\nfrom the late shift"
+        ],
+        [
+          2.6,
+          5.0,
+          "someone is standing\nin the middle of the road"
+        ]
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "who": "me",
+          "at": "phone_table",
+          "pose": "idle",
+          "facing": "left"
+        },
+        {
+          "t": 1.0,
+          "who": "me",
+          "walkTo": "window",
+          "speed": 140
+        },
+        {
+          "t": 3.0,
+          "who": "me",
+          "pose": "idle",
+          "facing": "right",
+          "blend": 0.3
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "scene": "apartment-dark",
+      "duration": 2.6,
+      "set": {
+        "showFigure": false
+      },
+      "captions": [
+        [
+          0.3,
+          2.6,
+          "...and now it's gone"
+        ]
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "who": "me",
+          "at": "window",
+          "pose": "idle",
+          "facing": "right"
+        },
+        {
+          "t": 1.0,
+          "who": "me",
+          "pose": "startled",
+          "blend": 0.15
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "scene": "street",
+      "duration": 6.0,
+      "captions": [
+        [
+          0.2,
+          2.2,
+          "you need air.\nthe 24h store is still open"
+        ],
+        [
+          2.4,
+          3.8,
+          "it's right there"
+        ],
+        [
+          4.0,
+          6.0,
+          "don't look at it.\njust keep walking"
+        ]
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "who": "me",
+          "enterFrom": "left_edge",
+          "stage": "sidewalk"
+        },
+        {
+          "t": 0.0,
+          "who": "me",
+          "walkTo": "lamp",
+          "speed": 120
+        },
+        {
+          "t": 2.0,
+          "who": "stranger",
+          "at": "mid_road",
+          "stage": "road",
+          "pose": "idle",
+          "facing": "left",
+          "cut": true
+        },
+        {
+          "t": 3.0,
+          "who": "me",
+          "pose": "startled",
+          "blend": 0.12
+        },
+        {
+          "t": 3.8,
+          "who": "me",
+          "walkTo": "store_door",
+          "speed": 340,
+          "exit": true
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "scene": "store",
+      "duration": 6.0,
+      "set": {
+        "showFigure": false
+      },
+      "captions": [
+        [
+          0.3,
+          2.8,
+          "made it inside"
+        ],
+        [
+          4.5,
+          6.0,
+          "it followed you in"
+        ]
+      ],
+      "beats": [
+        {
+          "t": 0.0,
+          "who": "me",
+          "enterFrom": "left_edge"
+        },
+        {
+          "t": 0.0,
+          "who": "me",
+          "walkTo": "fridge",
+          "speed": 280
+        },
+        {
+          "t": 3.9,
+          "who": "me",
+          "pose": "idle",
+          "facing": "left",
+          "blend": 0.3
+        },
+        {
+          "t": 4.4,
+          "who": "stranger",
+          "at": "aisle",
+          "pose": "idle",
+          "facing": "right",
+          "cut": true
+        },
+        {
+          "t": 4.6,
+          "who": "me",
+          "pose": "startled",
+          "blend": 0.1
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "card": [
+        "PART 1",
+        "follow for part 2"
+      ],
+      "duration": 2.0
+    }
+  ]
+}

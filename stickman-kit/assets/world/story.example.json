@@ -1,0 +1,43 @@
+{
+  "title": "The Figure on the Street",
+  "fps": 24,
+  "cast": { "me": "night-shift", "stranger": "neighbour" },
+  "shots": [
+    {
+      "id": "s01", "scene": "apartment", "duration": 4.0,
+      "set": { "showFigure": true },
+      "beats": [
+        { "t": 0.0, "who": "me", "at": "phone_table", "pose": "idle", "facing": "left" },
+        { "t": 1.0, "who": "me", "walkTo": "window", "speed": 140 },
+        { "t": 3.2, "who": "me", "pose": "idle", "facing": "right", "hold": 0.8 }
+      ]
+    },
+    {
+      "id": "s02", "scene": "apartment-dark", "duration": 2.0,
+      "beats": [
+        { "t": 0.0, "who": "me", "at": "window", "pose": "idle", "facing": "right" },
+        { "t": 1.2, "who": "me", "pose": "startled", "blend": 0.15, "hold": 0.8 }
+      ]
+    },
+    {
+      "id": "s03", "scene": "street", "duration": 5.0,
+      "beats": [
+        { "t": 0.0, "who": "me", "enterFrom": "left_edge", "stage": "sidewalk" },
+        { "t": 0.0, "who": "me", "walkTo": "lamp", "speed": 120 },
+        { "t": 2.0, "who": "stranger", "at": "mid_road", "stage": "road", "pose": "idle", "facing": "left" },
+        { "t": 2.8, "who": "me", "pose": "startled", "blend": 0.12 },
+        { "t": 3.6, "who": "me", "walkTo": "store_door", "speed": 220, "exit": true }
+      ]
+    },
+    {
+      "id": "s04", "scene": "store", "duration": 4.0,
+      "set": { "showFigure": false },
+      "beats": [
+        { "t": 0.0, "who": "me", "enterFrom": "left_edge" },
+        { "t": 0.0, "who": "me", "walkTo": "counter", "speed": 160 },
+        { "t": 2.0, "who": "me", "pose": "idle", "facing": "left", "hold": 1.0 },
+        { "t": 3.0, "who": "stranger", "at": "entrance", "pose": "idle", "facing": "right", "cut": true }
+      ]
+    }
+  ]
+}

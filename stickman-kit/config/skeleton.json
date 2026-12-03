@@ -1,6 +1,16 @@
 {
-  "_note": "All measurements in px at the 1080x1920 canvas scale. Shared by every character; a character file may override any key under 'skeleton_overrides'.",
-  "canvas": { "width": 1080, "height": 1920 },
+  "_note": "All measurements in px at the 1080x1920 canvas scale. Shared by every character; a character file may override any key under 'skeleton_overrides'. style: 'capsule' (chunky limbs, matches the Capsule Cast pack) or 'line' (every bone = stroke_width).",
+  "style": "capsule",
+  "capsule": {
+    "_note": "Sized so that at scene scale ~0.53 (520 px tall on screen) they match the Capsule Cast at 0.95.",
+    "torso_width": 82,
+    "upper_limb_width": 45,
+    "lower_limb_width": 41
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
   "ground_y": 1780,
   "center_x": 540,
   "stroke_width": 6,

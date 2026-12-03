@@ -1,0 +1,31 @@
+{
+  "body": "#ECEFF1",
+  "ink": "#1A2026",
+  "stage_wall": "#2E3841",
+  "stage_floor": "#20272E",
+  "night-shift": {
+    "signature": "#A8B8C6",
+    "accent": "#E0A458 (phone screen)"
+  },
+  "neat-one": {
+    "signature": "#D98E73 (tie)",
+    "hair": "#C9B79C"
+  },
+  "little-one": {
+    "signature": "#E6C36A (sneakers)",
+    "backpack": "#8FB5A0",
+    "cheeks": "#E3A8A0"
+  },
+  "jittery": {
+    "signature": "#D7DCB5 (hair)"
+  },
+  "elder": {
+    "signature": "#B7A8C9 (cardigan)",
+    "hair": "#D9D4CC",
+    "cane": "#C9B79C"
+  },
+  "neighbour": {
+    "signature": "#A7AFB5 (coat)",
+    "hat": "#8E9A86"
+  }
+}

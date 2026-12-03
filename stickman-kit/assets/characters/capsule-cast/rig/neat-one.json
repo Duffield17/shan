@@ -1,0 +1,232 @@
+{
+  "name": "The Neat One",
+  "id": "neat-one",
+  "tagline": "Upright, side-parted hair, glasses and a tie. Stands too straight. Pinprick eyes when scared.",
+  "canvas": {
+    "width": 300,
+    "height": 600,
+    "ground_y": 560,
+    "units": "px"
+  },
+  "scale": 1,
+  "style": {
+    "body": "#ECEFF1",
+    "ink": "#1A2026",
+    "torso": "#ECEFF1",
+    "sleeve": "#ECEFF1",
+    "torso_width": 46,
+    "upper_limb_width": 24,
+    "lower_limb_width": 22,
+    "head_radius": 40,
+    "eyes_default": "dot",
+    "eyes_startled": "pin",
+    "shoe": null,
+    "colors": {
+      "signature": "#D98E73 (tie)",
+      "hair": "#C9B79C"
+    }
+  },
+  "bones": {
+    "torso": [
+      "neck",
+      "hip"
+    ],
+    "head": [
+      "neck",
+      "head"
+    ],
+    "upperArmBack": [
+      "shoulder",
+      "elbowBack"
+    ],
+    "forearmBack": [
+      "elbowBack",
+      "handBack"
+    ],
+    "upperArmFront": [
+      "shoulder",
+      "elbowFront"
+    ],
+    "forearmFront": [
+      "elbowFront",
+      "handFront"
+    ],
+    "thighBack": [
+      "hip",
+      "kneeBack"
+    ],
+    "shinBack": [
+      "kneeBack",
+      "footBack"
+    ],
+    "thighFront": [
+      "hip",
+      "kneeFront"
+    ],
+    "shinFront": [
+      "kneeFront",
+      "footFront"
+    ]
+  },
+  "poses": {
+    "idle": {
+      "facing": "front",
+      "joints": {
+        "head": [
+          150,
+          86
+        ],
+        "neck": [
+          150,
+          142
+        ],
+        "shoulder": [
+          150,
+          158
+        ],
+        "hip": [
+          150,
+          320
+        ],
+        "elbowBack": [
+          124,
+          238
+        ],
+        "handBack": [
+          124,
+          318
+        ],
+        "elbowFront": [
+          176,
+          238
+        ],
+        "handFront": [
+          176,
+          318
+        ],
+        "kneeBack": [
+          140,
+          440
+        ],
+        "footBack": [
+          138,
+          560
+        ],
+        "kneeFront": [
+          160,
+          440
+        ],
+        "footFront": [
+          162,
+          560
+        ]
+      }
+    },
+    "walking": {
+      "facing": "right",
+      "joints": {
+        "head": [
+          166,
+          94
+        ],
+        "neck": [
+          160,
+          142
+        ],
+        "shoulder": [
+          158,
+          158
+        ],
+        "hip": [
+          150,
+          320
+        ],
+        "elbowBack": [
+          126,
+          234
+        ],
+        "handBack": [
+          104,
+          300
+        ],
+        "elbowFront": [
+          186,
+          236
+        ],
+        "handFront": [
+          218,
+          294
+        ],
+        "kneeBack": [
+          128,
+          440
+        ],
+        "footBack": [
+          98,
+          560
+        ],
+        "kneeFront": [
+          186,
+          428
+        ],
+        "footFront": [
+          216,
+          556
+        ]
+      }
+    },
+    "startled": {
+      "facing": "front",
+      "joints": {
+        "head": [
+          128,
+          104
+        ],
+        "neck": [
+          138,
+          150
+        ],
+        "shoulder": [
+          140,
+          164
+        ],
+        "hip": [
+          156,
+          324
+        ],
+        "elbowBack": [
+          96,
+          118
+        ],
+        "handBack": [
+          82,
+          58
+        ],
+        "elbowFront": [
+          190,
+          116
+        ],
+        "handFront": [
+          216,
+          60
+        ],
+        "kneeBack": [
+          130,
+          442
+        ],
+        "footBack": [
+          110,
+          560
+        ],
+        "kneeFront": [
+          186,
+          440
+        ],
+        "footFront": [
+          208,
+          560
+        ]
+      }
+    }
+  }
+}

@@ -60,3 +60,35 @@ Everything lives in `config/`. Nothing is hardcoded in `src/`.
 
 Adding a character means adding one JSON file, plus a drawer in
 `src/accessories.py` if it needs a new accessory type.
+
+## Style
+
+`skeleton.json` → `"style"`:
+- `capsule` (default): chunky round limbs that match the Capsule Cast pack in `assets/characters/`.
+  Widths are in `skeleton.json` → `capsule`.
+- `line`: every bone is drawn at `stroke_width` (the original 6 px line-art look).
+
+## Imported packs (`assets/`)
+
+- `assets/world/`: Story World scenes (apartment, apartment-dark, apartment-green, street,
+  store). Each scene has 4 layers and a `world.json` that lists its marks, stages and exits.
+- `assets/characters/capsule-cast/`: six Capsule Cast extras, as reference SVGs and rigs.
+
+The packs' own `CLAUDE_CODE_PROMPT.md` files (a Vite/TypeScript rebuild) were left out on
+purpose. This kit keeps the Python pipeline.
+
+## Samples (`samples/`)
+
+```bash
+python -m samples.story_player samples/part1_story.json            # Part 1 in the Story World (MP4 + storyboard)
+python -m samples.story_player samples/part1_story.json --preview  # storyboard only
+python -m samples.part1_office                                     # alternate Part 1, set in the office
+```
+
+The story player supports the Story World beat vocabulary: `at`, `stage`, `walkTo` + `speed`,
+`pose` + `blend`, `facing`, `enterFrom`, `exit`, `cut`, and per-shot `set.showFigure`. It adds
+`captions` and end `card` shots on top. Scripts are validated before rendering: an unknown
+mark, scene, exit, stage or pose stops the run, and the error names the shot and the beat.
+
+Cast entries are written as `{"kind": "kit", "id": "you"}` (our rig: tweened and with a walk
+cycle) or `{"kind": "capsule", "id": "neighbour"}` (the pack's SVGs, which swap whole poses).

@@ -1,7 +1,7 @@
 """Part 1 sample: "Last One Out". YOU only, ~19 s, 1080x1920, 24 fps, no audio.
 
 A proof of the rig in motion, not the final animation pipeline.
-Run from stickman-kit/:  python -m samples.part1_sample [--preview]
+Run from stickman-kit/:  python -m samples.part1_office [--preview]
 """
 import argparse
 import math
@@ -270,8 +270,8 @@ def main():
     sw = len(keys) * (tw + 12) - 12
     cairosvg.svg2png(bytestring=(f'<svg xmlns="http://www.w3.org/2000/svg" width="{sw:.0f}" height="{th:.0f}">'
                                  f'<rect width="100%" height="100%" fill="#000"/>{"".join(cells)}</svg>').encode(),
-                     write_to=str(OUT / "part1_storyboard.png"))
-    print("storyboard:", OUT / "part1_storyboard.png")
+                     write_to=str(OUT / "part1_office_storyboard.png"))
+    print("storyboard:", OUT / "part1_office_storyboard.png")
     door_x = reader[0] + 46
     for name, lit in (("office_bg_lit", True), ("office_bg_dark", False)):
         plate = office.room(door_x) + office.fixture(lit)
@@ -286,7 +286,7 @@ def main():
     jobs = [(i, scene(i / FPS, a, d, f, reader), str(tmp)) for i, (a, d, f) in enumerate(frames)]
     with ProcessPoolExecutor() as ex:
         list(ex.map(_render, jobs, chunksize=8))
-    mp4 = OUT / "part1_sample.mp4"
+    mp4 = OUT / "part1_office.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{tmp}/f%05d.png",
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-movflags", "+faststart",
                     str(mp4)], check=True)

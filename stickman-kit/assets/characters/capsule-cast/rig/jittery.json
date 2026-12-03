@@ -1,0 +1,231 @@
+{
+  "name": "Jittery",
+  "id": "jittery",
+  "tagline": "Spiky hair and raised brows. Hugs themself, and shakes all the time.",
+  "canvas": {
+    "width": 300,
+    "height": 600,
+    "ground_y": 560,
+    "units": "px"
+  },
+  "scale": 1,
+  "style": {
+    "body": "#ECEFF1",
+    "ink": "#1A2026",
+    "torso": "#ECEFF1",
+    "sleeve": "#ECEFF1",
+    "torso_width": 46,
+    "upper_limb_width": 24,
+    "lower_limb_width": 22,
+    "head_radius": 40,
+    "eyes_default": "wide",
+    "eyes_startled": "pin",
+    "shoe": null,
+    "colors": {
+      "signature": "#D7DCB5 (hair)"
+    }
+  },
+  "bones": {
+    "torso": [
+      "neck",
+      "hip"
+    ],
+    "head": [
+      "neck",
+      "head"
+    ],
+    "upperArmBack": [
+      "shoulder",
+      "elbowBack"
+    ],
+    "forearmBack": [
+      "elbowBack",
+      "handBack"
+    ],
+    "upperArmFront": [
+      "shoulder",
+      "elbowFront"
+    ],
+    "forearmFront": [
+      "elbowFront",
+      "handFront"
+    ],
+    "thighBack": [
+      "hip",
+      "kneeBack"
+    ],
+    "shinBack": [
+      "kneeBack",
+      "footBack"
+    ],
+    "thighFront": [
+      "hip",
+      "kneeFront"
+    ],
+    "shinFront": [
+      "kneeFront",
+      "footFront"
+    ]
+  },
+  "poses": {
+    "idle": {
+      "facing": "front",
+      "joints": {
+        "head": [
+          150,
+          90
+        ],
+        "neck": [
+          150,
+          142
+        ],
+        "shoulder": [
+          150,
+          150
+        ],
+        "hip": [
+          150,
+          320
+        ],
+        "elbowBack": [
+          112,
+          250
+        ],
+        "handBack": [
+          178,
+          214
+        ],
+        "elbowFront": [
+          188,
+          250
+        ],
+        "handFront": [
+          122,
+          214
+        ],
+        "kneeBack": [
+          136,
+          440
+        ],
+        "footBack": [
+          140,
+          560
+        ],
+        "kneeFront": [
+          164,
+          440
+        ],
+        "footFront": [
+          160,
+          560
+        ]
+      }
+    },
+    "walking": {
+      "facing": "right",
+      "joints": {
+        "head": [
+          166,
+          94
+        ],
+        "neck": [
+          160,
+          142
+        ],
+        "shoulder": [
+          158,
+          158
+        ],
+        "hip": [
+          150,
+          320
+        ],
+        "elbowBack": [
+          126,
+          234
+        ],
+        "handBack": [
+          104,
+          300
+        ],
+        "elbowFront": [
+          186,
+          236
+        ],
+        "handFront": [
+          218,
+          294
+        ],
+        "kneeBack": [
+          128,
+          440
+        ],
+        "footBack": [
+          98,
+          560
+        ],
+        "kneeFront": [
+          186,
+          428
+        ],
+        "footFront": [
+          216,
+          556
+        ]
+      }
+    },
+    "startled": {
+      "facing": "front",
+      "joints": {
+        "head": [
+          128,
+          104
+        ],
+        "neck": [
+          138,
+          150
+        ],
+        "shoulder": [
+          140,
+          164
+        ],
+        "hip": [
+          156,
+          324
+        ],
+        "elbowBack": [
+          96,
+          118
+        ],
+        "handBack": [
+          82,
+          58
+        ],
+        "elbowFront": [
+          190,
+          116
+        ],
+        "handFront": [
+          216,
+          60
+        ],
+        "kneeBack": [
+          130,
+          442
+        ],
+        "footBack": [
+          110,
+          560
+        ],
+        "kneeFront": [
+          186,
+          440
+        ],
+        "footFront": [
+          208,
+          560
+        ]
+      }
+    }
+  }
+}

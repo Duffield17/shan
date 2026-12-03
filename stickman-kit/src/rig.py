@@ -94,5 +94,6 @@ def grounded_offset(sk, angles, extra=(0.0, 0.0)):
     """Root translation that puts the lowest foot exactly on the ground line."""
     wj = world_joints(sk, angles)
     lowest = max(wj["ankleL"][1], wj["ankleR"][1])
-    target = sk["ground_y"] - sk["stroke_width"] / 2
+    cap = (sk["capsule"]["lower_limb_width"] if sk.get("style") == "capsule" else sk["stroke_width"]) / 2
+    target = sk["ground_y"] - cap
     return (extra[0], target - lowest + extra[1])

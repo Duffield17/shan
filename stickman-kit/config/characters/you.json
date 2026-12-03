@@ -7,11 +7,12 @@
   "accessories": [
     {
       "type": "lanyard",
-      "strap_drop": 118,
-      "strap_spread": 13,
-      "card_width": 44,
-      "card_height": 58,
-      "card_forward": 20
+      "strap_drop": 150,
+      "strap_spread": 24,
+      "strap_width": 12,
+      "card_width": 58,
+      "card_height": 76,
+      "card_forward": 72
     }
   ],
   "poses": [

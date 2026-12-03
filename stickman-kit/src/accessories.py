@@ -24,7 +24,7 @@ def _f(v):
 @drawer("lanyard")
 def lanyard(ctx, spec):
     sk, pal, angles = ctx["sk"], ctx["pal"], ctx["angles"]
-    sw = sk["stroke_width"]
+    sw = spec.get("strap_width", sk["stroke_width"])
     nx, ny = rest_joints(sk)["neck"]
     clip = (nx + spec["card_forward"] * 0.55, ny + spec["strap_drop"])
     spread = spec["strap_spread"]

@@ -2,9 +2,9 @@
   "_note": "Every color in the kit lives here. Hex only. 'far' = the limbs on the side away from camera, drawn slightly darker for depth. Set far equal to body to disable.",
   "you": {
     "body": "#F2F2F2",
-    "far": "#9E9E9E",
-    "lanyard_strap": "#4A90D9",
-    "lanyard_card": "#DCE8F5"
+    "far": "#CDD3D8",
+    "lanyard_strap": "#6F93B8",
+    "lanyard_card": "#D8DEE3"
   },
   "shambler": {
     "body": "#639922",
@@ -19,7 +19,7 @@
   },
   "rook": {
     "body": "#F2F2F2",
-    "far": "#9E9E9E",
+    "far": "#CDD3D8",
     "scarf": "#E24B4A",
     "scarf_far": "#B33A39",
     "bat": "#8B6B4A"
