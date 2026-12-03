@@ -1,0 +1,67 @@
+{
+  "_note": "Angles in degrees, SVG/After Effects convention: positive = clockwise on screen. Characters face RIGHT. For limbs (which hang down at 0): negative swings forward, positive swings back. Torso/head: positive leans forward. Lower limbs are relative to their parent. L = near side (toward camera), R = far side.",
+  "id": "you",
+  "display_name": "YOU",
+  "palette": "you",
+  "skeleton_overrides": {},
+  "accessories": [
+    {
+      "type": "lanyard",
+      "strap_drop": 118,
+      "strap_spread": 13,
+      "card_width": 44,
+      "card_height": 58,
+      "card_forward": 20
+    }
+  ],
+  "poses": [
+    {
+      "name": "idle",
+      "slot": "idle",
+      "angles": {
+        "torso": 2,
+        "head": 5,
+        "upperArmL": -9,
+        "lowerArmL": -8,
+        "upperArmR": 11,
+        "lowerArmR": -6,
+        "upperLegL": -7,
+        "lowerLegL": 2,
+        "upperLegR": 7,
+        "lowerLegR": 2
+      }
+    },
+    {
+      "name": "walk",
+      "slot": "move",
+      "angles": {
+        "torso": 5,
+        "head": 3,
+        "upperArmL": 28,
+        "lowerArmL": -22,
+        "upperArmR": -30,
+        "lowerArmR": -30,
+        "upperLegL": -28,
+        "lowerLegL": 6,
+        "upperLegR": 26,
+        "lowerLegR": 4
+      }
+    },
+    {
+      "name": "scared",
+      "slot": "react",
+      "angles": {
+        "torso": -12,
+        "head": -10,
+        "upperArmL": -55,
+        "lowerArmL": -95,
+        "upperArmR": -30,
+        "lowerArmR": -115,
+        "upperLegL": -30,
+        "lowerLegL": 40,
+        "upperLegR": 20,
+        "lowerLegR": 8
+      }
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "character": "you",
+  "display_name": "YOU",
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "ground_y": 1780,
+  "stroke_width": 6,
+  "facing": "right",
+  "convention": {
+    "space": "Pivots are in rest-pose canvas pixels (y down). Rest pose = every angle 0, hip above center_x, feet on ground_y.",
+    "transform": "Each bone group: transform=\"rotate(angle pivot_x pivot_y)\". Root group: transform=\"translate(x y)\".",
+    "angle": "Degrees, positive = clockwise on screen (SVG / After Effects). Limbs hang straight down at 0: negative swings forward, positive swings back. Torso/head: positive leans forward.",
+    "hierarchy": "Child angles are relative to the parent (nested groups).",
+    "sides": "L = near side (toward camera, drawn in front). R = far side (behind, darker)."
+  },
+  "rig_svg_pose": "idle",
+  "root": {
+    "group_id": "root",
+    "pivot": [
+      540,
+      1327.0
+    ],
+    "rest_translate": [
+      0,
+      2.53
+    ]
+  },
+  "joints": {
+    "torso": {
+      "group_id": "torso",
+      "parent": "root",
+      "pivot_joint": "hip",
+      "pivot": [
+        540,
+        1327.0
+      ],
+      "end": [
+        540,
+        1007.0
+      ],
+      "length": 320.0,
+      "rest_angle": 2
+    },
+    "head": {
+      "group_id": "head",
+      "parent": "torso",
+      "pivot_joint": "neck",
+      "pivot": [
+        540,
+        1007.0
+      ],
+      "end": [
+        540,
+        907.0
+      ],
+      "length": 100.0,
+      "rest_angle": 5
+    },
+    "upperArmL": {
+      "group_id": "upperArmL",
+      "parent": "torso",
+      "pivot_joint": "shoulder",
+      "pivot": [
+        540,
+        1031.0
+      ],
+      "end": [
+        540,
+        1216.0
+      ],
+      "length": 185.0,
+      "rest_angle": -9
+    },
+    "lowerArmL": {
+      "group_id": "lowerArmL",
+      "parent": "upperArmL",
+      "pivot_joint": "elbowL",
+      "pivot": [
+        540,
+        1216.0
+      ],
+      "end": [
+        540,
+        1391.0
+      ],
+      "length": 175.0,
+      "rest_angle": -8
+    },
+    "upperArmR": {
+      "group_id": "upperArmR",
+      "parent": "torso",
+      "pivot_joint": "shoulder",
+      "pivot": [
+        540,
+        1031.0
+      ],
+      "end": [
+        540,
+        1216.0
+      ],
+      "length": 185.0,
+      "rest_angle": 11
+    },
+    "lowerArmR": {
+      "group_id": "lowerArmR",
+      "parent": "upperArmR",
+      "pivot_joint": "elbowR",
+      "pivot": [
+        540,
+        1216.0
+      ],
+      "end": [
+        540,
+        1391.0
+      ],
+      "length": 175.0,
+      "rest_angle": -6
+    },
+    "upperLegL": {
+      "group_id": "upperLegL",
+      "parent": "root",
+      "pivot_joint": "hip",
+      "pivot": [
+        540,
+        1327.0
+      ],
+      "end": [
+        540,
+        1552.0
+      ],
+      "length": 225.0,
+      "rest_angle": -7
+    },
+    "lowerLegL": {
+      "group_id": "lowerLegL",
+      "parent": "upperLegL",
+      "pivot_joint": "kneeL",
+      "pivot": [
+        540,
+        1552.0
+      ],
+      "end": [
+        540,
+        1777.0
+      ],
+      "length": 225.0,
+      "rest_angle": 2
+    },
+    "upperLegR": {
+      "group_id": "upperLegR",
+      "parent": "root",
+      "pivot_joint": "hip",
+      "pivot": [
+        540,
+        1327.0
+      ],
+      "end": [
+        540,
+        1552.0
+      ],
+      "length": 225.0,
+      "rest_angle": 7
+    },
+    "lowerLegR": {
+      "group_id": "lowerLegR",
+      "parent": "upperLegR",
+      "pivot_joint": "kneeR",
+      "pivot": [
+        540,
+        1552.0
+      ],
+      "end": [
+        540,
+        1777.0
+      ],
+      "length": 225.0,
+      "rest_angle": 2
+    }
+  },
+  "accessories": [
+    "lanyard"
+  ],
+  "poses": {
+    "idle": {
+      "slot": "idle",
+      "root_translate": [
+        0,
+        2.53
+      ],
+      "angles": {
+        "torso": 2,
+        "head": 5,
+        "upperArmL": -9,
+        "lowerArmL": -8,
+        "upperArmR": 11,
+        "lowerArmR": -6,
+        "upperLegL": -7,
+        "lowerLegL": 2,
+        "upperLegR": 7,
+        "lowerLegR": 2
+      }
+    },
+    "walk": {
+      "slot": "move",
+      "root_translate": [
+        0,
+        42.72
+      ],
+      "angles": {
+        "torso": 5,
+        "head": 3,
+        "upperArmL": 28,
+        "lowerArmL": -22,
+        "upperArmR": -30,
+        "lowerArmR": -30,
+        "upperLegL": -28,
+        "lowerLegL": 6,
+        "upperLegR": 26,
+        "lowerLegR": 4
+      }
+    },
+    "scared": {
+      "slot": "react",
+      "root_translate": [
+        0,
+        33.56
+      ],
+      "angles": {
+        "torso": -12,
+        "head": -10,
+        "upperArmL": -55,
+        "lowerArmL": -95,
+        "upperArmR": -30,
+        "lowerArmR": -115,
+        "upperLegL": -30,
+        "lowerLegL": 40,
+        "upperLegR": 20,
+        "lowerLegR": 8
+      }
+    }
+  }
+}

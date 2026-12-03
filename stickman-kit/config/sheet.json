@@ -1,0 +1,12 @@
+{
+  "_note": "Contact sheet layout. 'crop' is the region of each 1080x1920 pose canvas shown in a cell.",
+  "crop": { "x": 90, "y": 640, "width": 900, "height": 1220 },
+  "cell_scale": 0.42,
+  "gap": 36,
+  "margin": 64,
+  "label_column": 220,
+  "header_height": 150,
+  "font_family": "DejaVu Sans, Liberation Sans, sans-serif",
+  "show_ground": true,
+  "title": "STICKMAN KIT / contact sheet"
+}

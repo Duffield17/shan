@@ -1,0 +1,35 @@
+{
+  "_note": "Every color in the kit lives here. Hex only. 'far' = the limbs on the side away from camera, drawn slightly darker for depth. Set far equal to body to disable.",
+  "you": {
+    "body": "#F2F2F2",
+    "far": "#9E9E9E",
+    "lanyard_strap": "#4A90D9",
+    "lanyard_card": "#DCE8F5"
+  },
+  "shambler": {
+    "body": "#639922",
+    "far": "#4A7319",
+    "eyes": "#2E4A10"
+  },
+  "howler": {
+    "body": "#7F77DD",
+    "far": "#5F58B0",
+    "mouth": "#2A2560",
+    "sound": "#B9B4F0"
+  },
+  "rook": {
+    "body": "#F2F2F2",
+    "far": "#9E9E9E",
+    "scarf": "#E24B4A",
+    "scarf_far": "#B33A39",
+    "bat": "#8B6B4A"
+  },
+  "sheet": {
+    "background": "#111111",
+    "ground": "#2A2A2A",
+    "label": "#8A8A8A",
+    "title": "#DADADA",
+    "pivot": "#E24B4A",
+    "bone": "#4A90D9"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "_note": "All measurements in px at the 1080x1920 canvas scale. Shared by every character; a character file may override any key under 'skeleton_overrides'.",
+  "canvas": { "width": 1080, "height": 1920 },
+  "ground_y": 1780,
+  "center_x": 540,
+  "stroke_width": 6,
+  "head_radius": 78,
+  "head_fill": true,
+  "neck_length": 22,
+  "torso_length": 320,
+  "shoulder_drop": 24,
+  "upper_arm": 185,
+  "lower_arm": 175,
+  "upper_leg": 225,
+  "lower_leg": 225
+}
