@@ -15,6 +15,7 @@ import cairosvg
 
 from src import config
 from src.render_svg import Renderer
+from samples import office
 from src.rig import rest_joints, world_joints, world_matrices, apply
 
 W, H, FPS = 1080, 1920, 24
@@ -189,28 +190,16 @@ def scene(t, angles, dx, facing, reader_xy):
     lit = light_on(t)
     rx, ry = reader_xy
     door_x = rx + 46
-    parts = [f'<rect width="{W}" height="{H}" fill="#111111"/>']
-    # ceiling light + cone
-    bx = 330
-    parts.append(f'<line x1="{bx}" y1="0" x2="{bx}" y2="520" stroke="#3A3A3A" stroke-width="6"/>')
-    if lit:
-        parts.append(f'<polygon points="{bx - 30},560 {bx + 30},560 {bx + 330},{GROUND} {bx - 330},{GROUND}" '
-                     f'fill="#F2E6B0" opacity="0.07"/>')
-    parts.append(f'<circle cx="{bx}" cy="545" r="26" fill="{"#F2E6B0" if lit else "#2A2A2A"}"/>')
-    # floor, door, exit sign
-    parts.append(f'<line x1="0" y1="{GROUND}" x2="{W}" y2="{GROUND}" stroke="#2E2E2E" stroke-width="6"/>')
-    parts.append(f'<rect x="{door_x}" y="{GROUND - 790}" width="260" height="790" fill="#181818" '
-                 f'stroke="#3A3A3A" stroke-width="6"/>'
-                 f'<line x1="{door_x + 30}" y1="{GROUND - 400}" x2="{door_x + 70}" y2="{GROUND - 400}" '
-                 f'stroke="#3A3A3A" stroke-width="6" stroke-linecap="round"/>')
-    # reader body
+    parts = [office.room(door_x), office.fixture(lit)]
+    # badge reader body
     parts.append(f'<rect x="{rx - 22}" y="{ry - 40}" width="44" height="80" rx="8" fill="#1E1E1E" '
                  f'stroke="#4A4A4A" stroke-width="5"/>')
-    if not lit:   # the set goes nearly black; YOU stays a dim silhouette
-        parts.append(f'<rect width="{W}" height="{H}" fill="#000" opacity="0.78"/>')
+    if not lit:   # the set goes nearly black; windows and the monitor still glow
+        parts.append(f'<rect width="{W}" height="{H}" fill="#000" opacity="0.8"/>')
+        parts.append(office.night_glow())
     parts.append(char_svg(angles, dx, facing))
-    if not lit:
-        parts.append(f'<rect width="{W}" height="{H}" fill="#000" opacity="0.45"/>')
+    if not lit:   # YOU stays a dim silhouette
+        parts.append(f'<rect width="{W}" height="{H}" fill="#000" opacity="0.4"/>')
     # things that glow in the dark sit above the darkness
     parts.append(f'<rect x="{door_x + 55}" y="{GROUND - 880}" width="150" height="58" rx="6" fill="#0E2416" '
                  f'stroke="{EXIT_GREEN}" stroke-width="5"/>'
@@ -283,6 +272,13 @@ def main():
                                  f'<rect width="100%" height="100%" fill="#000"/>{"".join(cells)}</svg>').encode(),
                      write_to=str(OUT / "part1_storyboard.png"))
     print("storyboard:", OUT / "part1_storyboard.png")
+    door_x = reader[0] + 46
+    for name, lit in (("office_bg_lit", True), ("office_bg_dark", False)):
+        plate = office.room(door_x) + office.fixture(lit)
+        if not lit:
+            plate += f'<rect width="{W}" height="{H}" fill="#000" opacity="0.8"/>' + office.night_glow()
+        cairosvg.svg2png(bytestring=(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}">'
+                                     f'{plate}</svg>').encode(), write_to=str(OUT / f"{name}.png"))
     if args.preview:
         return
 
