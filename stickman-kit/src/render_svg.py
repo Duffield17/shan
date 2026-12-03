@@ -76,9 +76,10 @@ class Renderer:
         return (f'<g id="{name}" data-pivot="{_f(px)},{_f(py)}" '
                 f'transform="rotate({_f(a)} {_f(px)} {_f(py)})">{inner}</g>')
 
-    def group(self, pose_name):
-        """The character's top-level <g>, ready to drop into any SVG."""
-        pose = self.pose(pose_name)
+    def group(self, pose):
+        """The character's top-level <g>, ready to drop into any SVG.
+        `pose` is a pose name or a pose dict ({"angles": {...}, "root_offset": [x, y]})."""
+        pose = self.pose(pose) if isinstance(pose, str) else pose
         angles = pose["angles"]
         dx, dy = self.root_offset(pose)
         ctx = {"sk": self.sk, "pal": self.pal, "angles": angles, "pose": pose}
