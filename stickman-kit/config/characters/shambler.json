@@ -1,0 +1,77 @@
+{
+  "_note": "Slow zombie. Hunched, arms out, one leg dragging, X eyes. Angles: see you.json.",
+  "id": "shambler",
+  "display_name": "SHAMBLER",
+  "palette": "shambler",
+  "skeleton_overrides": {
+    "upper_arm": 200,
+    "lower_arm": 195
+  },
+  "accessories": [
+    {
+      "type": "x_eyes",
+      "at": [
+        [
+          0.02,
+          -0.18
+        ],
+        [
+          0.6,
+          -0.18
+        ]
+      ],
+      "size": 15,
+      "width": 9
+    }
+  ],
+  "poses": [
+    {
+      "name": "idle",
+      "slot": "idle",
+      "angles": {
+        "torso": 24,
+        "head": 18,
+        "upperArmL": -72,
+        "lowerArmL": -10,
+        "upperArmR": -60,
+        "lowerArmR": -16,
+        "upperLegL": -4,
+        "lowerLegL": 8,
+        "upperLegR": 12,
+        "lowerLegR": 14
+      }
+    },
+    {
+      "name": "shamble",
+      "slot": "move",
+      "angles": {
+        "torso": 28,
+        "head": 22,
+        "upperArmL": -80,
+        "lowerArmL": -6,
+        "upperArmR": -66,
+        "lowerArmR": -12,
+        "upperLegL": -22,
+        "lowerLegL": 10,
+        "upperLegR": 20,
+        "lowerLegR": 32
+      }
+    },
+    {
+      "name": "alert",
+      "slot": "react",
+      "angles": {
+        "torso": 10,
+        "head": -12,
+        "upperArmL": -104,
+        "lowerArmL": -4,
+        "upperArmR": -92,
+        "lowerArmR": -10,
+        "upperLegL": -12,
+        "lowerLegL": 12,
+        "upperLegR": 14,
+        "lowerLegR": 10
+      }
+    }
+  ]
+}

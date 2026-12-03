@@ -24,7 +24,7 @@
     ],
     "rest_translate": [
       0,
-      2.53
+      -14.97
     ]
   },
   "joints": {
@@ -187,7 +187,7 @@
       "slot": "idle",
       "root_translate": [
         0,
-        2.53
+        -14.97
       ],
       "angles": {
         "torso": 2,
@@ -206,7 +206,7 @@
       "slot": "move",
       "root_translate": [
         0,
-        42.72
+        25.22
       ],
       "angles": {
         "torso": 5,
@@ -225,7 +225,7 @@
       "slot": "react",
       "root_translate": [
         0,
-        33.56
+        16.06
       ],
       "angles": {
         "torso": -12,

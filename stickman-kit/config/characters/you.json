@@ -64,5 +64,343 @@
         "lowerLegR": 8
       }
     }
-  ]
+  ],
+  "clips": {
+    "_note": "Named animation clips for the scene engine. keys: [t seconds, angles]; unspecified joints hold the previous key. events: [t, name] (attach/detach).",
+    "pickUp": {
+      "duration": 1.1,
+      "keys": [
+        [
+          0.0,
+          {
+            "torso": 2,
+            "head": 5,
+            "upperArmL": -9,
+            "lowerArmL": -8,
+            "upperArmR": 11,
+            "lowerArmR": -6,
+            "upperLegL": -7,
+            "lowerLegL": 2,
+            "upperLegR": 7,
+            "lowerLegR": 2
+          }
+        ],
+        [
+          0.4,
+          {
+            "torso": 30,
+            "head": 20,
+            "upperArmL": -38,
+            "lowerArmL": -14,
+            "upperArmR": 14,
+            "lowerArmR": -10,
+            "upperLegL": -14,
+            "lowerLegL": 22,
+            "upperLegR": 12,
+            "lowerLegR": 16
+          }
+        ],
+        [
+          0.55,
+          {
+            "torso": 30,
+            "head": 20,
+            "upperArmL": -38,
+            "lowerArmL": -14
+          }
+        ],
+        [
+          1.1,
+          {
+            "torso": 2,
+            "head": 8,
+            "upperArmL": -44,
+            "lowerArmL": -112,
+            "upperArmR": 10,
+            "lowerArmR": -8,
+            "upperLegL": -7,
+            "lowerLegL": 2,
+            "upperLegR": 7,
+            "lowerLegR": 2
+          }
+        ]
+      ],
+      "events": [
+        [
+          0.5,
+          "attach"
+        ]
+      ]
+    },
+    "drop": {
+      "duration": 0.5,
+      "keys": [
+        [
+          0.0,
+          {
+            "upperArmL": -44,
+            "lowerArmL": -112
+          }
+        ],
+        [
+          0.25,
+          {
+            "upperArmL": -70,
+            "lowerArmL": -20
+          }
+        ],
+        [
+          0.5,
+          {
+            "torso": 2,
+            "head": 5,
+            "upperArmL": -9,
+            "lowerArmL": -8,
+            "upperArmR": 11,
+            "lowerArmR": -6,
+            "upperLegL": -7,
+            "lowerLegL": 2,
+            "upperLegR": 7,
+            "lowerLegR": 2
+          }
+        ]
+      ],
+      "events": [
+        [
+          0.22,
+          "detach"
+        ]
+      ]
+    },
+    "throw": {
+      "duration": 0.6,
+      "keys": [
+        [
+          0.0,
+          {
+            "torso": 2,
+            "upperArmL": -44,
+            "lowerArmL": -112
+          }
+        ],
+        [
+          0.25,
+          {
+            "torso": -8,
+            "upperArmL": 60,
+            "lowerArmL": -40
+          }
+        ],
+        [
+          0.4,
+          {
+            "torso": 14,
+            "upperArmL": -120,
+            "lowerArmL": -10
+          }
+        ],
+        [
+          0.6,
+          {
+            "torso": 2,
+            "head": 5,
+            "upperArmL": -9,
+            "lowerArmL": -8,
+            "upperArmR": 11,
+            "lowerArmR": -6,
+            "upperLegL": -7,
+            "lowerLegL": 2,
+            "upperLegR": 7,
+            "lowerLegR": 2
+          }
+        ]
+      ],
+      "events": [
+        [
+          0.38,
+          "throw"
+        ]
+      ]
+    },
+    "reach": {
+      "duration": 0.6,
+      "keys": [
+        [
+          0.0,
+          {
+            "torso": 2,
+            "head": 5,
+            "upperArmL": -9,
+            "lowerArmL": -8,
+            "upperArmR": 11,
+            "lowerArmR": -6,
+            "upperLegL": -7,
+            "lowerLegL": 2,
+            "upperLegR": 7,
+            "lowerLegR": 2
+          }
+        ],
+        [
+          0.35,
+          {
+            "torso": 12,
+            "upperArmL": -80,
+            "lowerArmL": -8
+          }
+        ],
+        [
+          0.6,
+          {
+            "torso": 12,
+            "upperArmL": -80,
+            "lowerArmL": -8
+          }
+        ]
+      ]
+    },
+    "push": {
+      "duration": 0.7,
+      "keys": [
+        [
+          0.0,
+          {
+            "torso": 2,
+            "head": 5,
+            "upperArmL": -9,
+            "lowerArmL": -8,
+            "upperArmR": 11,
+            "lowerArmR": -6,
+            "upperLegL": -7,
+            "lowerLegL": 2,
+            "upperLegR": 7,
+            "lowerLegR": 2
+          }
+        ],
+        [
+          0.3,
+          {
+            "torso": 22,
+            "upperArmL": -82,
+            "lowerArmL": -4,
+            "upperArmR": -78,
+            "lowerArmR": -6,
+            "upperLegL": -24,
+            "upperLegR": 20
+          }
+        ],
+        [
+          0.7,
+          {
+            "torso": 2,
+            "head": 5,
+            "upperArmL": -9,
+            "lowerArmL": -8,
+            "upperArmR": 11,
+            "lowerArmR": -6,
+            "upperLegL": -7,
+            "lowerLegL": 2,
+            "upperLegR": 7,
+            "lowerLegR": 2
+          }
+        ]
+      ],
+      "events": [
+        [
+          0.3,
+          "push"
+        ]
+      ]
+    },
+    "open": {
+      "duration": 0.8,
+      "keys": [
+        [
+          0.0,
+          {
+            "torso": 2,
+            "head": 5,
+            "upperArmL": -9,
+            "lowerArmL": -8,
+            "upperArmR": 11,
+            "lowerArmR": -6,
+            "upperLegL": -7,
+            "lowerLegL": 2,
+            "upperLegR": 7,
+            "lowerLegR": 2
+          }
+        ],
+        [
+          0.3,
+          {
+            "upperArmL": -75,
+            "lowerArmL": -10
+          }
+        ],
+        [
+          0.6,
+          {
+            "torso": -6,
+            "upperArmL": -40,
+            "lowerArmL": -60
+          }
+        ],
+        [
+          0.8,
+          {
+            "torso": 2,
+            "head": 5,
+            "upperArmL": -9,
+            "lowerArmL": -8,
+            "upperArmR": 11,
+            "lowerArmR": -6,
+            "upperLegL": -7,
+            "lowerLegL": 2,
+            "upperLegR": 7,
+            "lowerLegR": 2
+          }
+        ]
+      ],
+      "events": [
+        [
+          0.45,
+          "use"
+        ]
+      ]
+    },
+    "hide": {
+      "duration": 0.6,
+      "keys": [
+        [
+          0.0,
+          {
+            "torso": 2,
+            "head": 5,
+            "upperArmL": -9,
+            "lowerArmL": -8,
+            "upperArmR": 11,
+            "lowerArmR": -6,
+            "upperLegL": -7,
+            "lowerLegL": 2,
+            "upperLegR": 7,
+            "lowerLegR": 2
+          }
+        ],
+        [
+          0.6,
+          {
+            "torso": 38,
+            "head": 30,
+            "upperArmL": -150,
+            "lowerArmL": -60,
+            "upperArmR": -140,
+            "lowerArmR": -70,
+            "upperLegL": -60,
+            "lowerLegL": 110,
+            "upperLegR": -30,
+            "lowerLegR": 120
+          }
+        ]
+      ]
+    }
+  }
 }

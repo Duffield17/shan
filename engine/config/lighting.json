@@ -1,0 +1,8 @@
+{
+  "lightmapScale": 0.5,
+  "pointFalloff": 2.0,
+  "glowStrength": 0.45,
+  "tintMin": 0.28,
+  "shadow": { "opacity": 0.5, "contactOpacity": 0.35, "lengthPerPx": 0.55, "maxLength": 260, "thickness": 0.09 },
+  "flickerOffLevel": 0.08
+}

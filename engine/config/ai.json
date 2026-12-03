@@ -1,0 +1,5 @@
+{
+  "_units": "seconds, px",
+  "shambler": { "hearing": 1.0, "alertTime": 0.7, "turnDelay": 0.5, "gait": "shamble", "stopDistance": 170 },
+  "howler":   { "hearing": 1.0, "alertTime": 0.25, "turnDelay": 0.05, "gait": "sprint", "stopDistance": 90 }
+}

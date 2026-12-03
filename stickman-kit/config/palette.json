@@ -8,12 +8,13 @@
   },
   "shambler": {
     "body": "#639922",
-    "far": "#4A7319",
-    "eyes": "#2E4A10"
+    "far": "#4E7A1B",
+    "eyes": "#1E3009"
   },
   "howler": {
     "body": "#7F77DD",
-    "far": "#5F58B0",
+    "far": "#625AB8",
+    "eyes": "#1E1A45",
     "mouth": "#2A2560",
     "sound": "#B9B4F0"
   },

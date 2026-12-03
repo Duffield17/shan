@@ -1,6 +1,11 @@
 {
   "_note": "Contact sheet layout. 'crop' is the region of each 1080x1920 pose canvas shown in a cell.",
-  "crop": { "x": 90, "y": 640, "width": 900, "height": 1220 },
+  "crop": {
+    "x": 40,
+    "y": 640,
+    "width": 1000,
+    "height": 1220
+  },
   "cell_scale": 0.42,
   "gap": 36,
   "margin": 64,

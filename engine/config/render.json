@@ -1,0 +1,10 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "font": "DejaVu Sans",
+  "debug": {
+    "staticCharacter": "#FF5A5A", "staticProp": "#FFB347", "floor": "#4CD964", "trigger": "#5AC8FA",
+    "light": "#FFE066", "body": "#FF2D95", "foot": "#00FFD0", "noise": "#FFFFFF"
+  }
+}

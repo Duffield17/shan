@@ -94,7 +94,7 @@ class Renderer:
         angles = pose["angles"]
         dx, dy = self.root_offset(pose)
         ctx = {"sk": self.sk, "pal": self.pal, "angles": angles, "pose": pose}
-        acc = render_all(ctx, self.char.get("accessories", []))
+        acc = render_all(ctx, self.char.get("accessories", []), pose.get("slot"))
         body = "".join(self._group(n, angles, acc) for n in NEAR_FIRST_ORDER["root"])
         hx, hy = self.joints["hip"]
         return (f'<g id="{self.char["id"]}" fill="none" stroke-width="{self.sk["stroke_width"]}" '

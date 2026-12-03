@@ -1,0 +1,11 @@
+{
+  "_units": "px, px/s, px/s^2, seconds",
+  "gravity": 2600,
+  "substeps": 8,
+  "maxPropSpeed": 9000,
+  "sweptPadding": 0.5,
+  "restSpeed": 6,
+  "defaultFriction": 0.6,
+  "defaultRestitution": 0.15,
+  "kickSpeed": 380
+}
