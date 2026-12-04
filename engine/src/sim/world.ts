@@ -36,11 +36,11 @@ export class World {
   private inTrigger = new Map<string, Set<string>>();
   readonly duration: number;
 
-  constructor(readonly scene: Scene, readonly rigs: Record<string, Rig>, timeline?: Timeline) {
+  constructor(readonly scene: Scene, readonly rigs: Record<string, Rig>, timeline?: Timeline, readonly opts: { motion?: string } = {}) {
     this.physics = new Physics(scene);
     this.lighting = new Lighting(scene, scene.seed, this.fps);
     for (const c of scene.characters) {
-      const ch = new Character(c.id, rigs[c.rig], c.lane, c.x, c.facing, c.brain);
+      const ch = new Character(c.id, rigs[c.rig], c.lane, c.x, c.facing, c.brain, opts.motion ?? "after");
       if (c.pose) ch.slot = c.pose as Character["slot"];
       this.characters.push(ch);
       if (c.brain) this.brains.set(c.id, { kind: c.brain, state: "dormant", f0: 0, target: [0, 0] });
@@ -94,8 +94,8 @@ export class World {
       if (dist(pos, ch.headPoint()) > radius * cfg.hearing) continue;
       this.bus.emit({ type: "heard", who: ch.id, source, pos });
       b.state = "alert"; b.f0 = this.frame; b.target = pos;
-      if (ch.mode.kind === "walk") ch.mode = { kind: "idle" };
       ch.setSlot("react", this.frame);
+      if (ch.mode.kind === "walk") ch.stop(this.frame);
     }
   }
   private updateBrain(ch: Character) {
@@ -129,17 +129,17 @@ export class World {
     for (const e of h.emit) this.bus.emit(this.resolve(e as BusEvent, this.origin(it)));
   }
 
-  performAction(who: string, actionName: string, target: string) {
+  performAction(who: string, actionName: string, target: string, arrived = false) {
     const ch = this.char(who), it = this.interactables.get(target)!;
     const a = it.actions[actionName];
     if (!a) return this.bus.emit({ type: "rejected", reason: `${target} has no action '${actionName}'` });
     if (!a.from.includes(it.state)) return this.bus.emit({ type: "rejected", reason: `${actionName} ${target}: state is '${it.state}'` });
     const st = it.stand;
-    if (st && (ch.lane !== st.lane || Math.abs(ch.x - st.x) > 3)) {
+    if (st && !arrived && (ch.lane !== st.lane || Math.abs(ch.x - st.x) > 3)) {
       this.walkTo(ch, st.x, st.lane, "walk", (ok) => {
         if (!ok) return this.bus.emit({ type: "rejected", reason: `${who} could not reach ${target}` });
         ch.facing = st.facing === "left" ? -1 : 1;
-        this.performAction(who, actionName, target);
+        this.performAction(who, actionName, target, true);
       });
       return;
     }
@@ -175,6 +175,7 @@ export class World {
   walkTo(ch: Character, x: number, lane: string | undefined, gait: string, onDone?: (ok: boolean) => void) {
     if (lane && lane !== ch.lane) this.switchLane(ch, lane);
     ch.setSlot(ch.brain ? ch.slot : "idle", this.frame);
+    ch.facing = (Math.sign(x - ch.x) || ch.facing) as 1 | -1;
     ch.setMode({ kind: "walk", targetX: x, gait, onDone }, this.frame);
   }
   private switchLane(ch: Character, lane: string) {
@@ -186,17 +187,26 @@ export class World {
     box.y = this.laneY(lane, x) - box.h;
     return this.physics.charBlockedBy(box, lane);
   }
+  /** Commit the root movement animation proposed this frame (walk travel or foot-lock settle). */
   private move(ch: Character) {
     const m = ch.mode;
-    if (m.kind !== "walk") return;
-    const g = ch.gait(m.gait), step = g.speed / this.fps, rem = m.targetX - ch.x;
-    const dir = Math.sign(rem) || 1;
-    ch.facing = dir as 1 | -1;
-    const nx = Math.abs(rem) <= step ? m.targetX : ch.x + dir * step;
+    if (m.kind !== "walk") {
+      if (ch.proposedX === ch.x) return;
+      if (this.blocked(ch, ch.proposedX)) ch.lock.key = ""; else ch.x = ch.proposedX;
+      return;
+    }
+    const rem = m.targetX - ch.x, dir = (Math.sign(rem) || ch.facing) as 1 | -1;
+    const legacy = ch.prof.legacy;
+    if (legacy && dir !== ch.facing) ch.facing = dir;
+    let nx = ch.proposedX;
+    const done = !legacy && ch.walkFinished(this.frame);
+    if (nx === ch.x && !done) return;                         // between drawings: hold
+    let arrive = done;
+    if (legacy && Math.abs(rem) <= Math.abs(nx - ch.x)) { nx = m.targetX; arrive = true; }
     const by = this.blocked(ch, nx);
     if (!by) {
       ch.walked += Math.abs(nx - ch.x); ch.x = nx;
-      if (nx === m.targetX) { ch.mode = { kind: "idle" }; ch.blend = { from: { ...ch.angles }, f0: this.frame, dur: ch.cfg.poseBlend }; m.onDone?.(true); }
+      if (arrive) { ch.stop(this.frame); m.onDone?.(true); }
       return;
     }
     // step around: another lane that is clear from here to the target
@@ -212,7 +222,8 @@ export class World {
     const sx = ch.x + (nx - ch.x) * lo;
     ch.walked += Math.abs(sx - ch.x); ch.x = sx;
     this.bus.emit({ type: "blocked", who: ch.id, by });
-    ch.mode = { kind: "idle" };
+    ch.lock.key = "";
+    ch.stop(this.frame);
     m.onDone?.(false);
   }
 

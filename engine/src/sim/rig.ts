@@ -1,12 +1,12 @@
 // Rig data exported by stickman-kit (public/assets/rigs/<id>.rig.json) and forward kinematics.
 // Rest-pose coordinates are kit canvas pixels (1080x1920, y down). Angles: degrees, clockwise.
 import type { Vec } from "../core/math";
-import { rad, smooth } from "../core/math";
+import { rad } from "../core/math";
 
 export type Angles = Record<string, number>;
 export type Part = { id: string; bone: string; kind: "base" | "accessory"; src: string; x: number; y: number; w: number; h: number;
   hang?: Vec; showInSlots?: string[] };
-export type Clip = { duration: number; keys: [number, Angles][]; events?: [number, string][] };
+export type Clip = import("../motion/curve").AnyClip;
 export type Rig = {
   id: string; displayName: string; groundY: number; centerX: number; height: number; footCap: number; torsoWidth: number;
   colors: { body: string; far: string };
@@ -64,19 +64,6 @@ export function slotPose(rig: Rig, slot: string): Angles {
   return p.angles;
 }
 
-/** Clip keys accumulate: each key only lists the joints it changes. */
-export function clipFrames(rig: Rig, clip: Clip, start: Angles): [number, Angles][] {
-  let cur = { ...start };
-  return clip.keys.map(([t, a]) => { cur = { ...cur, ...a }; return [t, { ...cur }] as [number, Angles]; });
-}
-export function evalClip(keys: [number, Angles][], t: number): Angles {
-  if (t <= keys[0][0]) return keys[0][1];
-  for (let i = 1; i < keys.length; i++) {
-    const [t0, a0] = keys[i - 1], [t1, a1] = keys[i];
-    if (t <= t1) { const u = smooth((t - t0) / (t1 - t0 || 1)); return mixAngles(a0, a1, u); }
-  }
-  return keys[keys.length - 1][1];
-}
 export function mixAngles(a: Angles, b: Angles, t: number): Angles {
   const out: Angles = {};
   for (const k of BONE_NAMES) out[k] = (a[k] ?? 0) + ((b[k] ?? 0) - (a[k] ?? 0)) * t;
@@ -108,3 +95,4 @@ export function strideLength(rig: Rig, g: Gait): number {
   const j = fk(rig, gaitAngles(rig, g, Math.PI / 2));
   return Math.max(40, Math.abs(j.ankleL[0] - j.ankleR[0]));
 }
+

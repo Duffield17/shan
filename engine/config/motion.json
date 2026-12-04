@@ -1,0 +1,209 @@
+{
+  "_doc": "Every motion tunable. See MOTION.md. Time unit for delays/anticipation/follow-through/dips: drawings (1 drawing = stepping.characters export frames).",
+  "stepping": {
+    "characters": 2,
+    "secondary": 2,
+    "props": 1,
+    "camera": 1
+  },
+  "easing": {
+    "default": "easeInOut",
+    "defaultStrength": 0.5,
+    "presets": {
+      "snappy": {
+        "bezier": [
+          0.15,
+          0.85,
+          0.35,
+          1.0
+        ]
+      },
+      "heavy": {
+        "bezier": [
+          0.65,
+          0.0,
+          0.35,
+          1.0
+        ]
+      },
+      "panic": {
+        "bezier": [
+          0.3,
+          1.55,
+          0.5,
+          1.0
+        ]
+      },
+      "creep": {
+        "bezier": [
+          0.35,
+          0.15,
+          0.65,
+          0.85
+        ]
+      },
+      "snap": {
+        "step": true
+      }
+    }
+  },
+  "spline": {
+    "tension": 0.5,
+    "flattenExtremes": true
+  },
+  "overlap": {
+    "enabled": true,
+    "local": {
+      "torso": 0,
+      "head": 2,
+      "upperArm": 1,
+      "lowerArm": 1,
+      "hand": 1,
+      "legs": 0
+    }
+  },
+  "anticipation": {
+    "enabled": true,
+    "drawings": 1,
+    "magnitude": 0.15,
+    "ease": "heavy"
+  },
+  "followThrough": {
+    "enabled": true,
+    "drawings": 2,
+    "settleEase": "heavy",
+    "overshoot": {
+      "default": 0.08,
+      "torso": 0.04,
+      "head": 0.1,
+      "upperArm": 0.08,
+      "lowerArm": 0.15,
+      "legs": 0
+    }
+  },
+  "poseBlend": {
+    "seconds": 0.2,
+    "ease": "heavy"
+  },
+  "footLock": {
+    "enabled": true,
+    "contactEps": 4,
+    "ik": true,
+    "_doc": "contactEps in rig px: a foot within this of the floor counts as touching. ik keeps a second planted foot on its anchor."
+  },
+  "smear": {
+    "enabled": true,
+    "threshold": 28,
+    "mode": "stretch",
+    "stretch": 0.35,
+    "maxStretch": 1.6,
+    "ghosts": 2,
+    "ghostOpacity": [
+      0.35,
+      0.15
+    ]
+  },
+  "secondary": {
+    "enabled": true,
+    "spring": {
+      "stiffness": 60,
+      "damping": 7,
+      "gravity": 900,
+      "maxAngle": 55
+    },
+    "wind": {
+      "amp": 2.5,
+      "hz": 0.7
+    }
+  },
+  "weight": {
+    "enabled": true,
+    "dip": {
+      "walk": 5,
+      "shamble": 10,
+      "sprint": 8
+    },
+    "dipDrawings": 2,
+    "dipEase": "heavy"
+  },
+  "camera": {
+    "defaultMove": {
+      "type": "pushIn",
+      "zoomPerSecond": 0.004
+    },
+    "easing": {
+      "camSoft": {
+        "bezier": [
+          0.45,
+          0.0,
+          0.2,
+          1.0
+        ]
+      },
+      "camSnap": {
+        "bezier": [
+          0.1,
+          0.9,
+          0.2,
+          1.0
+        ]
+      }
+    },
+    "handheld": {
+      "amp": 3,
+      "rotDeg": 0.15,
+      "hz": 0.9
+    }
+  },
+  "debug": {
+    "arcFrames": 24,
+    "showContacts": true,
+    "showOffsets": true
+  },
+  "rigs": {
+    "howler": {
+      "overlap": {
+        "local": {
+          "head": 1
+        }
+      }
+    }
+  },
+  "idle": {
+    "breathe": 0.8,
+    "breatheAlert": 2.2,
+    "hz": 0.366,
+    "rampIn": 0.6
+  },
+  "profiles": {
+    "_doc": "Named overrides merged over the base config. 'before' reproduces the old system for the comparison render.",
+    "before": {
+      "legacy": true,
+      "stepping": {
+        "characters": 1
+      },
+      "overlap": {
+        "enabled": false
+      },
+      "footLock": {
+        "enabled": false
+      },
+      "anticipation": {
+        "enabled": false
+      },
+      "followThrough": {
+        "enabled": false
+      },
+      "smear": {
+        "enabled": false
+      },
+      "secondary": {
+        "enabled": false
+      },
+      "weight": {
+        "enabled": false
+      }
+    },
+    "after": {}
+  }
+}
