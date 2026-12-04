@@ -182,7 +182,8 @@
   "accessories": [
     "dot_eyes",
     "open_mouth",
-    "sound_arcs"
+    "sound_arcs",
+    "sleeve_strips"
   ],
   "poses": {
     "idle": {

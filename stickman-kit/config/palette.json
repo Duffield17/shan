@@ -16,7 +16,9 @@
     "far": "#625AB8",
     "eyes": "#1E1A45",
     "mouth": "#2A2560",
-    "sound": "#B9B4F0"
+    "sound": "#B9B4F0",
+    "sleeve": "#5A52B0",
+    "sleeve_far": "#4A4396"
   },
   "rook": {
     "body": "#F2F2F2",

@@ -1,0 +1,62 @@
+{
+  "duration": 9.5,
+  "events": [
+    {
+      "t": 0.2,
+      "do": "action",
+      "who": "you",
+      "action": "pickUp",
+      "target": "phoneSpot"
+    },
+    {
+      "t": 2.4,
+      "do": "camera",
+      "focus": "you",
+      "zoom": 1.7,
+      "move": "snapZoom"
+    },
+    {
+      "t": 4.15,
+      "do": "face",
+      "who": "you",
+      "facing": "left"
+    },
+    {
+      "t": 4.4,
+      "do": "action",
+      "who": "you",
+      "action": "throw",
+      "target": "phoneSpot"
+    },
+    {
+      "t": 5.6,
+      "do": "cut",
+      "x": 540,
+      "y": 1010,
+      "zoom": 1.15,
+      "handheld": 1
+    },
+    {
+      "t": 5.8,
+      "do": "moveTo",
+      "who": "howler",
+      "x": 560,
+      "gait": "sprint"
+    },
+    {
+      "t": 7.2,
+      "do": "shake",
+      "amp": 10,
+      "over": 0.5
+    },
+    {
+      "t": 7.3,
+      "do": "camera",
+      "focus": "howler",
+      "zoom": 1.4,
+      "over": 1.4,
+      "ease": "camSoft",
+      "move": "drift"
+    }
+  ]
+}

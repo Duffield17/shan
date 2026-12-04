@@ -66,6 +66,8 @@ def export_character(cid, out_dir):
         extra = {}
         if p.get("hang"):
             extra["hang"] = p["hang"]
+        if p.get("behind"):
+            extra["behind"] = True
         if p.get("show_in_slots"):
             extra["showInSlots"] = p["show_in_slots"]
         save(p["part"], p["bone"], p["svg"], "accessory", extra)

@@ -36,8 +36,9 @@ export class CharacterView {
           else c.addChild(build(item));
         }
       } else {
+        partsOn(name, "accessory").filter((p) => p.behind).forEach((p) => c.addChild(sprite(p)));
         partsOn(name, "base").forEach((p) => c.addChild(sprite(p)));
-        partsOn(name, "accessory").forEach((p) => c.addChild(sprite(p)));
+        partsOn(name, "accessory").filter((p) => !p.behind).forEach((p) => c.addChild(sprite(p)));
         kids.forEach((k) => c.addChild(build(k)));
       }
       return c;
@@ -45,13 +46,15 @@ export class CharacterView {
     for (const item of rig.order.root) this.body.addChild(build(item));
   }
 
-  update() {
-    const ch = this.ch, r = ch.rig, s = ch.scale;
-    this.root.position.set(ch.x, ch.y);
-    this.body.pivot.set(r.centerX, r.groundY - ch.rootDy);
-    this.body.scale.set(s * ch.facing, s);
-    for (const [name, c] of this.bones) c.angle = ch.angles[name] ?? 0;
-    for (const { c } of this.hangs) c.angle = -(ch.angles.torso ?? 0);
+  /** Draw the character's current state, or a snapshot of an earlier drawing (ghost smears). */
+  update(pose?: { x: number; y: number; rootDy: number; facing: 1 | -1; scale: number; angles: Record<string, number> }) {
+    const ch = this.ch, r = ch.rig, st = pose ?? ch;
+    this.root.position.set(st.x, st.y);
+    this.body.pivot.set(r.centerX, r.groundY - st.rootDy);
+    this.body.scale.set(st.scale * st.facing, st.scale);
+    for (const [name, c] of this.bones) c.angle = st.angles[name] ?? 0;
+    for (const { c, part } of this.hangs) c.angle = ch.hangAngle(part);
+    for (const b of ["lowerArmL", "lowerArmR", "lowerLegL", "lowerLegR"]) this.bones.get(b)!.scale.y = pose ? 1 : ch.smear[b] ?? 1;
     for (const { s: sp, part } of this.slotted) sp.visible = !part.showInSlots || part.showInSlots.includes(ch.slot);
   }
 }

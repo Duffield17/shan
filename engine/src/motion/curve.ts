@@ -51,6 +51,11 @@ export function compileClip(rig: Rig, name: string, clip: AnyClip, start: Angles
     if (i + 1 < keys.length && depart > keys[i + 1].t + 1e-9) throw new Error(`${where}: hold runs past the next key`);
     out.push({ t: k.t, depart, angles: { ...cur }, main: !!k.main, ease });
   });
+  const flags = {
+    anticipation: c.anticipation ?? prof.cfg.anticipation.enabled, followThrough: c.followThrough ?? prof.cfg.followThrough.enabled,
+    overlap: c.overlap ?? prof.cfg.overlap.enabled, smear: c.smear ?? prof.cfg.smear.enabled,
+  };
+  if (!prof.legacy) addAnticipation(out, flags, prof, `${rig.id}.${name}`);
   const flatten = prof.cfg.spline.flattenExtremes, tension = prof.cfg.spline.tension;
   const channels: Record<string, Channel> = {};
   for (const b of BONE_NAMES) {
@@ -66,11 +71,45 @@ export function compileClip(rig: Rig, name: string, clip: AnyClip, start: Angles
   }
   return {
     name, duration: Math.max(c.duration, out[out.length - 1].t), channels, keys: out, events: c.events ?? [],
-    flags: {
-      anticipation: c.anticipation ?? prof.cfg.anticipation.enabled, followThrough: c.followThrough ?? prof.cfg.followThrough.enabled,
-      overlap: c.overlap ?? prof.cfg.overlap.enabled, smear: c.smear ?? prof.cfg.smear.enabled,
-    },
+    flags,
   };
+}
+
+/** Which overshoot/anticipation group a bone belongs to. Legs never get either (they carry weight). */
+const GROUP: Record<string, string> = {
+  torso: "torso", head: "head", upperArmL: "upperArm", upperArmR: "upperArm", lowerArmL: "lowerArm", lowerArmR: "lowerArm",
+  upperLegL: "legs", upperLegR: "legs", lowerLegL: "legs", lowerLegR: "legs",
+};
+
+/** Around every main key: an anticipation key (a small move the opposite way, `drawings` after the
+ *  previous key departs) and a follow-through key (overshoot on arrival, then settle over `drawings`).
+ *  Inserted keys are eased (anticipation.ease / followThrough.settleEase), never linear. */
+function addAnticipation(keys: CompiledClip["keys"], flags: { anticipation: boolean; followThrough: boolean }, prof: Profile, where: string) {
+  const an = prof.cfg.anticipation, ft = prof.cfg.followThrough, d = prof.drawing;
+  const os = ft.overshoot as Record<string, number>;
+  for (let i = keys.length - 1; i >= 1; i--) {
+    const k = keys[i], prev = keys[i - 1];
+    if (!k.main) continue;
+    const delta = (b: string) => (k.angles[b] ?? 0) - (prev.angles[b] ?? 0);
+    if (flags.followThrough) {
+      const settleT = k.t + ft.drawings * d, next = keys[i + 1];
+      if (!next || settleT < next.t - d / 2) {
+        const over: Angles = { ...k.angles };
+        for (const b of BONE_NAMES) over[b] = (k.angles[b] ?? 0) + delta(b) * (os[GROUP[b]] ?? os.default);
+        const settle = { t: settleT, depart: Math.max(settleT, k.depart), angles: { ...k.angles }, main: false,
+          ease: resolveEase(ft.settleEase, false, `${where} settle`) };
+        keys.splice(i, 1, { ...k, angles: over, depart: k.t }, settle);
+      }
+    }
+    if (flags.anticipation) {
+      const ta = prev.depart + an.drawings * d;
+      if (ta < k.t - 2 * d) {
+        const ant: Angles = { ...prev.angles };
+        for (const b of BONE_NAMES) if (GROUP[b] !== "legs") ant[b] = (prev.angles[b] ?? 0) - delta(b) * an.magnitude;
+        keys.splice(i, 0, { t: ta, depart: ta, angles: ant, main: false, ease: resolveEase(an.ease, false, `${where} anticipation`) });
+      }
+    }
+  }
 }
 
 /** Value of one channel at clip time t. Legacy profile: straight lerp. */

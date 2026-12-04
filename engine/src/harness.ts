@@ -42,7 +42,7 @@ class Engine {
     const tex = await loadTextures(this.worlds[0], BASE);
     const W = renderCfg.width, H = renderCfg.height;
     this.worlds.forEach((w, i) => {
-      const v = new SceneView(w, tex, BASE, { debug: opts.debug });
+      const v = new SceneView(w, tex, BASE, { debug: opts.debug, camera: !opts.compare });
       this.views.push(v);
       if (!opts.compare) { this.app.stage.addChild(v.root); return; }
       const ph = H / panels.length, panel = new Container();

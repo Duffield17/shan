@@ -4,7 +4,6 @@
   "bodyHalfWidth": 0.13,
   "bodyHeight": 1.0,
   "laneSwitchTime": 0.35,
-  "poseBlend": 0.2,
   "gaits": {
     "walk": {
       "speed": 150,
@@ -37,24 +36,32 @@
     }
   },
   "stepModel": {
-    "_doc": "AFTER-profile walk: stance foot fixed, swing foot on an eased lifted arc, hip carried by 2-bone leg IK. lift = swing-foot arc height (rig px); bob 0..1 = how much of the natural pendulum hip rise is kept; reach = fraction of full leg length the stance leg may straighten to; swingEase = timing of the swing foot.",
+    "_doc": "AFTER-profile walk: stance foot fixed, swing foot on an eased lifted arc, hip carried by 2-bone leg IK. lift = swing-foot arc height (rig px); bob 0..1 = how much of the natural pendulum hip rise is kept; reach = fraction of full leg length the stance leg may straighten to; swingEase = timing of the swing foot. stride = nominal step length as a fraction of leg length (planner adjusts it to land on the mark). armArc = extra elbow flex (deg) at the front of the arm swing (35% of it at the back) so the hands travel in arcs.",
     "walk": {
       "lift": 46,
       "bob": 0.45,
       "reach": 0.985,
-      "swingEase": "easeInOut"
+      "swingEase": "easeInOut",
+      "stride": 0.75,
+      "armArc": 22
     },
     "shamble": {
       "lift": 14,
       "bob": 0.3,
       "reach": 0.95,
-      "swingEase": "heavy"
+      "swingEase": "heavy",
+      "stride": 0.45,
+      "armArc": 0
     },
     "sprint": {
       "lift": 90,
       "bob": 0.6,
       "reach": 0.99,
-      "swingEase": "snappy"
+      "swingEase": "snappy",
+      "stride": 1.1,
+      "armArc": 30
     }
-  }
+  },
+  "standTolerance": 40,
+  "_standTolerance": "px: an action whose stand mark is closer than this plays where the character is"
 }

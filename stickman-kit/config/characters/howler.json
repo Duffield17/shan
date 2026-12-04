@@ -3,25 +3,123 @@
   "id": "howler",
   "display_name": "HOWLER",
   "palette": "howler",
-  "skeleton_overrides": { "upper_leg": 238, "lower_leg": 238, "upper_arm": 192, "lower_arm": 185 },
+  "skeleton_overrides": {
+    "upper_leg": 238,
+    "lower_leg": 238,
+    "upper_arm": 192,
+    "lower_arm": 185
+  },
   "accessories": [
-    { "type": "dot_eyes", "at": [[0.38, -0.2]], "size": 9 },
-    { "type": "open_mouth", "at": [0.5, 0.36], "rx": 0.26, "ry": 0.34, "tilt": -10 },
-    { "type": "sound_arcs", "at": [0.9, 0.3], "radii": [44, 78, 112], "spread_deg": 70, "width": 10,
-      "show_in_slots": ["move", "react"] }
+    {
+      "type": "dot_eyes",
+      "at": [
+        [
+          0.38,
+          -0.2
+        ]
+      ],
+      "size": 9
+    },
+    {
+      "type": "open_mouth",
+      "at": [
+        0.5,
+        0.36
+      ],
+      "rx": 0.26,
+      "ry": 0.34,
+      "tilt": -10
+    },
+    {
+      "type": "sound_arcs",
+      "at": [
+        0.9,
+        0.3
+      ],
+      "radii": [
+        44,
+        78,
+        112
+      ],
+      "spread_deg": 70,
+      "width": 10,
+      "show_in_slots": [
+        "move",
+        "react"
+      ]
+    },
+    {
+      "type": "sleeve_strips",
+      "strips": [
+        [
+          0.1,
+          92,
+          30
+        ],
+        [
+          0.4,
+          72,
+          26
+        ],
+        [
+          0.68,
+          84,
+          24
+        ]
+      ],
+      "inset": 6,
+      "jag": 10,
+      "_note": "strips: [position along forearm 0..1, length px, width px]; hang from the back edge of the forearm"
+    }
   ],
   "poses": [
-    { "name": "idle", "slot": "idle", "angles": {
-        "torso": 30, "head": 8,
-        "upperArmL": -22, "lowerArmL": -30, "upperArmR": -10, "lowerArmR": -36,
-        "upperLegL": -40, "lowerLegL": 58, "upperLegR": 10, "lowerLegR": 44 } },
-    { "name": "sprint", "slot": "move", "angles": {
-        "torso": 38, "head": -6,
-        "upperArmL": 58, "lowerArmL": -72, "upperArmR": -72, "lowerArmR": -62,
-        "upperLegL": -55, "lowerLegL": 70, "upperLegR": 42, "lowerLegR": 30 } },
-    { "name": "howl", "slot": "react", "angles": {
-        "torso": 2, "head": -32,
-        "upperArmL": 42, "lowerArmL": -22, "upperArmR": 30, "lowerArmR": -26,
-        "upperLegL": -16, "lowerLegL": 10, "upperLegR": 18, "lowerLegR": 8 } }
+    {
+      "name": "idle",
+      "slot": "idle",
+      "angles": {
+        "torso": 30,
+        "head": 8,
+        "upperArmL": -22,
+        "lowerArmL": -30,
+        "upperArmR": -10,
+        "lowerArmR": -36,
+        "upperLegL": -40,
+        "lowerLegL": 58,
+        "upperLegR": 10,
+        "lowerLegR": 44
+      }
+    },
+    {
+      "name": "sprint",
+      "slot": "move",
+      "angles": {
+        "torso": 38,
+        "head": -6,
+        "upperArmL": 58,
+        "lowerArmL": -72,
+        "upperArmR": -72,
+        "lowerArmR": -62,
+        "upperLegL": -55,
+        "lowerLegL": 70,
+        "upperLegR": 42,
+        "lowerLegR": 30
+      }
+    },
+    {
+      "name": "howl",
+      "slot": "react",
+      "angles": {
+        "torso": 2,
+        "head": -32,
+        "upperArmL": 42,
+        "lowerArmL": -22,
+        "upperArmR": 30,
+        "lowerArmR": -26,
+        "upperLegL": -16,
+        "lowerLegL": 10,
+        "upperLegR": 18,
+        "lowerLegR": 8
+      }
+    }
   ]
 }

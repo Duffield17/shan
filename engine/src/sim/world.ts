@@ -1,16 +1,18 @@
 // The deterministic simulation. One call to step() advances exactly one 1/30 s frame,
 // in a fixed order. Nothing here reads the wall clock or Math.random.
 import { EventBus, type BusEvent } from "../core/eventBus";
-import { clamp, dist, lerp, rectsOverlap, smooth, type Vec } from "../core/math";
+import { dist, lerp, rectsOverlap, type Vec } from "../core/math";
 import { rand } from "../core/rng";
 import type { Scene, Timeline, TimelineEvent } from "../scene/schema";
 import { Character } from "./character";
 import { Lighting } from "./lighting";
 import { Physics, type PropBody } from "./physics";
+import { CameraRig } from "./camera";
 import type { Rig } from "./rig";
 import aiCfg from "../../config/ai.json";
 import physicsCfg from "../../config/physics.json";
 import renderCfg from "../../config/render.json";
+import motionCfg from "../../config/motion.json";
 
 type Brain = { kind: "shambler" | "howler"; state: "dormant" | "alert" | "pursue" | "arrived"; f0: number; target: Vec };
 type Interactable = Scene["interactables"][number] & { state: string };
@@ -29,9 +31,8 @@ export class World {
   noises: { pos: Vec; radius: number; f: number }[] = [];
   captions: Caption[] = [];
   choice: { a: string; b: string; f0: number; f1: number } | null = null;
-  camera = { x: 540, y: 960, zoom: 1, shakeX: 0, shakeY: 0 };
-  private camTween: { from: { x: number; y: number; zoom: number }; to: { x?: number; y?: number; zoom?: number }; focus?: string; f0: number; f1: number } | null = null;
-  private shake: { amp: number; f0: number; f1: number } | null = null;
+  cam: CameraRig;
+  get camera() { return this.cam.state; }
   private timeline: Map<number, TimelineEvent[]> = new Map();
   private inTrigger = new Map<string, Set<string>>();
   readonly duration: number;
@@ -47,7 +48,8 @@ export class World {
     }
     for (const it of scene.interactables) this.interactables.set(it.id, { ...it, state: it.initial });
     for (const t of scene.triggers) this.inTrigger.set(t.id, new Set());
-    if (scene.camera) Object.assign(this.camera, scene.camera);
+    if (motionCfg.stepping.props !== 1) throw new Error("motion.json stepping.props must be 1: props are physics, simulated every frame");
+    this.cam = new CameraRig(scene.seed, this.fps, scene.camera, (id) => this.char(id).centerPoint());
     this.duration = timeline?.duration ?? 10;
     for (const e of timeline?.events ?? []) {
       const f = e.f ?? Math.round((e.t ?? 0) * this.fps);
@@ -135,7 +137,7 @@ export class World {
     if (!a) return this.bus.emit({ type: "rejected", reason: `${target} has no action '${actionName}'` });
     if (!a.from.includes(it.state)) return this.bus.emit({ type: "rejected", reason: `${actionName} ${target}: state is '${it.state}'` });
     const st = it.stand;
-    if (st && !arrived && (ch.lane !== st.lane || Math.abs(ch.x - st.x) > 3)) {
+    if (st && !arrived && (ch.lane !== st.lane || Math.abs(ch.x - st.x) > ch.cfg.standTolerance)) {
       this.walkTo(ch, st.x, st.lane, "walk", (ok) => {
         if (!ok) return this.bus.emit({ type: "rejected", reason: `${who} could not reach ${target}` });
         ch.facing = st.facing === "left" ? -1 : 1;
@@ -262,31 +264,16 @@ export class World {
       case "light": { const { t, f: _f, do: _d, ...rest } = e; this.bus.emit({ type: "light", ...rest }); break; }
       case "noise": this.bus.emit({ type: "noise", pos: e.pos, radius: e.radius, source: e.source }); break;
       case "cue": this.bus.emit({ type: "cue", sound: e.sound }); break;
-      case "camera": this.camTween = { from: { x: this.camera.x, y: this.camera.y, zoom: this.camera.zoom },
-        to: { x: e.x, y: e.y, zoom: e.zoom }, focus: e.focus, f0: f, f1: f + Math.max(1, Math.round(e.over * this.fps)) }; break;
-      case "shake": this.shake = { amp: e.amp, f0: f, f1: f + Math.round(e.over * this.fps) }; break;
+      case "camera": this.cam.to(f, e); break;
+      case "cut": this.cam.cut(f, e); break;
+      case "shake": this.cam.shakeFor(f, e.amp, e.over); break;
       case "caption": this.captions.push({ text: e.text, f0: f, f1: Math.round(e.until * this.fps) }); break;
       case "choice": this.choice = { a: e.a, b: e.b, f0: f, f1: e.until ? Math.round(e.until * this.fps) : Infinity }; break;
     }
   }
 
-  private updateCamera() {
-    const f = this.frame, c = this.camera, tw = this.camTween;
-    if (tw) {
-      const u = smooth((f - tw.f0) / (tw.f1 - tw.f0));
-      const fp = tw.focus ? this.char(tw.focus).centerPoint() : null;
-      const tx = fp ? fp[0] : tw.to.x ?? tw.from.x, ty = fp ? fp[1] : tw.to.y ?? tw.from.y;
-      c.x = lerp(tw.from.x, tx, u); c.y = lerp(tw.from.y, ty, u); c.zoom = lerp(tw.from.zoom, tw.to.zoom ?? tw.from.zoom, u);
-    }
-    const hw = 540 / c.zoom, hh = 960 / c.zoom;
-    c.x = clamp(c.x, hw, 1080 - hw); c.y = clamp(c.y, hh, 1920 - hh);
-    c.shakeX = c.shakeY = 0;
-    const s = this.shake;
-    if (s && f < s.f1) {
-      const k = s.amp * (1 - (f - s.f0) / (s.f1 - s.f0));
-      c.shakeX = (rand(this.scene.seed, "shakeX", f) * 2 - 1) * k; c.shakeY = (rand(this.scene.seed, "shakeY", f) * 2 - 1) * k;
-    }
-  }
+  private updateCamera() { this.cam.update(this.frame); }
+
 
   private checkTriggers() {
     for (const t of this.scene.triggers) {
@@ -313,6 +300,7 @@ export class World {
       ch.animate(f, this.fps);
       this.move(ch);
       ch.placeOnLane(f, this.fps, (l, x) => this.laneY(l, x), (l) => this.laneScale(l));
+      ch.settle(f);
       this.placeHeld(ch);
       this.kickProps(ch);
     }

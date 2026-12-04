@@ -1,4 +1,4 @@
-// Motion acceptance tests (stage B subset: 1, 2, 3, 5).
+// Motion acceptance tests 1-5.
 import { describe, expect, it } from "vitest";
 import { compileClip, evalChannel } from "../src/motion/curve";
 import { LinearEaseError, resolveEase } from "../src/motion/easing";
@@ -69,16 +69,67 @@ describe("3. joint offsets give different start frames", () => {
   });
 });
 
-describe("5. same seed, same output", () => {
-  it("two runs of the comparison scene match frame for frame", () => {
-    const trace = () => {
-      const w = world("scenes/compare", "after"), out: string[] = [];
-      for (let f = 0; f < w.totalFrames; f++) {
-        w.step(); const c = w.char("you");
-        out.push(JSON.stringify([c.x, c.y, c.rootDy, c.angles, w.physics.pos(w.prop("phone"))]));
+describe("4. endpoint paths are curved in the walk", () => {
+  it("wrist, ankle and head trace arcs, not straight lines", () => {
+    const w = world("scenes/compare", "after"), ch = w.char("you");
+    const paths: Record<string, [number, number][]> = { wristL: [], ankleL: [], head_center: [] };
+    for (let f = 0; f < w.totalFrames; f++) {
+      w.step();
+      if (ch.mode.kind === "walk" && f === ch.drawingFrame) { const j = ch.joints(); for (const k in paths) paths[k].push(j[k]); }
+    }
+    // window (drawings): hands and feet swing within a few drawings; the head's bob spans half a stride
+    const win: Record<string, number> = { wristL: 6, ankleL: 6, head_center: 12 };
+    for (const [k, pts] of Object.entries(paths)) {
+      let curved = 0, windows = 0; const W = win[k];
+      for (let i = 0; i + W <= pts.length; i += 3) {
+        const travel = pts.slice(i + 1, i + W).reduce((acc, p, q) => acc + Math.hypot(p[0] - pts[i + q][0], p[1] - pts[i + q][1]), 0);
+        if (travel < 8) continue;                       // a joint that is barely moving has no path to curve
+        // curvature = total change of travel direction across the window (an S-bend counts too)
+        let turn = 0;
+        for (let q = i + 1; q < i + W - 1; q++) {
+          const h0 = Math.atan2(pts[q][1] - pts[q - 1][1], pts[q][0] - pts[q - 1][0]), h1 = Math.atan2(pts[q + 1][1] - pts[q][1], pts[q + 1][0] - pts[q][0]);
+          turn += Math.abs(Math.atan2(Math.sin(h1 - h0), Math.cos(h1 - h0)));
+        }
+        const dev = (turn * 180) / Math.PI;         // degrees
+        windows++; if (dev > 6) curved++;
       }
-      return out;
-    };
-    expect(trace()).toEqual(trace());
+      expect(windows, k).toBeGreaterThan(5);
+      expect(curved / windows, `${k}: ${curved}/${windows} windows curved`).toBeGreaterThanOrEqual(0.9);
+    }
+  });
+});
+
+describe("2b. no planted-foot slide in the showcase (sprint, throw, turn)", () => {
+  it("YOU and HOWLER", () => {
+    for (const id of ["you", "howler"]) {
+      const s = footSlides(world("scenes/motion-showcase", "after"), id);
+      expect(Math.max(0, ...s.map((x) => x.dx)), id).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
+describe("5. same seed, same output", () => {
+  const trace = () => {
+    const w = world("scenes/motion-showcase", "after"), out: string[] = [];
+    let smears = 0, shake = 0, swing = 0;
+    for (let f = 0; f < w.totalFrames; f++) {
+      w.step();
+      const row = w.characters.map((c) => [c.x, c.y, c.rootDy, c.angles, c.smear, c.ghosts.length,
+        c.rig.parts.filter((p) => p.hang).map((p) => c.hangAngle(p))]);
+      out.push(JSON.stringify([row, w.camera, w.physics.pos(w.prop("phone"))]));
+      for (const c of w.characters) {
+        if (Object.values(c.smear).some((v) => v > 1.05)) smears++;
+        for (const p of c.rig.parts) if (p.hang && Math.abs(c.hangAngle(p) + 0) > 0 && Math.abs((c as unknown as { springs: Map<string, { th: number }> }).springs.get(p.id)?.th ?? 0) > 3) swing++;
+      }
+      if (Math.abs(w.camera.shakeX) > 0.5) shake++;
+    }
+    return { out, smears, shake, swing };
+  };
+  it("two runs match frame for frame, including smears, camera shake and secondary motion", () => {
+    const a = trace(), b = trace();
+    expect(a.smears, "smears happened").toBeGreaterThan(5);
+    expect(a.shake, "camera shook").toBeGreaterThan(5);
+    expect(a.swing, "loose parts swung").toBeGreaterThan(5);
+    expect(a.out).toEqual(b.out);
   });
 });

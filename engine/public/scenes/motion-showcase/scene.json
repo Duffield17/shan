@@ -1,0 +1,210 @@
+{
+  "id": "motion-showcase",
+  "size": [
+    1080,
+    1920
+  ],
+  "seed": 7,
+  "layers": [
+    {
+      "id": "far",
+      "src": "assets/bg/apartment/far.png",
+      "z": 0
+    },
+    {
+      "id": "mid",
+      "src": "assets/bg/apartment/mid.png",
+      "z": 10
+    },
+    {
+      "id": "near",
+      "src": "assets/bg/apartment/near.png",
+      "z": 15
+    }
+  ],
+  "characterZ": 20,
+  "floor": {
+    "lanes": [
+      {
+        "id": "back",
+        "line": [
+          [
+            0,
+            1300
+          ],
+          [
+            1080,
+            1300
+          ]
+        ],
+        "scale": 1.0
+      }
+    ]
+  },
+  "statics": [
+    {
+      "id": "tableTop",
+      "shape": {
+        "rect": [
+          842,
+          1116,
+          236,
+          14
+        ]
+      },
+      "blocks": [
+        "prop"
+      ]
+    },
+    {
+      "id": "floor",
+      "shape": {
+        "rect": [
+          0,
+          1300,
+          1080,
+          40
+        ]
+      },
+      "blocks": [
+        "prop"
+      ]
+    },
+    {
+      "id": "wallL",
+      "shape": {
+        "rect": [
+          -60,
+          0,
+          60,
+          1340
+        ]
+      },
+      "blocks": [
+        "prop"
+      ]
+    },
+    {
+      "id": "wallR",
+      "shape": {
+        "rect": [
+          1080,
+          0,
+          60,
+          1340
+        ]
+      },
+      "blocks": [
+        "prop"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "phone",
+      "pos": [
+        930,
+        1108
+      ],
+      "size": [
+        44,
+        12
+      ],
+      "mass": 0.15,
+      "art": {
+        "type": "phone",
+        "color": "#15181C",
+        "screen": "#3A4652"
+      },
+      "hold": {
+        "offset": [
+          0,
+          4
+        ],
+        "angle": 90
+      },
+      "impactNoise": {
+        "minSpeed": 120,
+        "radiusPerSpeed": 0.8,
+        "maxRadius": 600
+      }
+    }
+  ],
+  "lights": {
+    "ambient": {
+      "color": "#FFFFFF",
+      "intensity": 1
+    }
+  },
+  "interactables": [
+    {
+      "id": "phoneSpot",
+      "prop": "phone",
+      "pos": [
+        930,
+        1108
+      ],
+      "trigger": {
+        "rect": [
+          700,
+          760,
+          400,
+          560
+        ]
+      },
+      "stand": {
+        "x": 800,
+        "lane": "back",
+        "facing": "right"
+      },
+      "states": [
+        "onTable",
+        "inHand",
+        "thrown"
+      ],
+      "initial": "onTable",
+      "actions": {
+        "pickUp": {
+          "clip": "pickUp",
+          "from": [
+            "onTable"
+          ],
+          "to": "inHand",
+          "attach": "wristL"
+        },
+        "throw": {
+          "clip": "throw",
+          "from": [
+            "inHand"
+          ],
+          "to": "thrown",
+          "throw": [
+            560,
+            -720
+          ]
+        }
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "you",
+      "rig": "you",
+      "lane": "back",
+      "x": 560,
+      "facing": "right"
+    },
+    {
+      "id": "howler",
+      "rig": "howler",
+      "lane": "back",
+      "x": -160,
+      "facing": "right"
+    }
+  ],
+  "camera": {
+    "x": 560,
+    "y": 1010,
+    "zoom": 1.15
+  }
+}

@@ -274,6 +274,96 @@
     "move",
     "react"
    ]
+  },
+  {
+   "id": "sleeve_L0",
+   "bone": "lowerArmL",
+   "kind": "accessory",
+   "src": "howler/sleeve_L0.png",
+   "x": 505,
+   "y": 1210,
+   "w": 41,
+   "h": 103,
+   "hang": [
+    525.5,
+    1215.5
+   ],
+   "behind": true
+  },
+  {
+   "id": "sleeve_L1",
+   "bone": "lowerArmL",
+   "kind": "accessory",
+   "src": "howler/sleeve_L1.png",
+   "x": 507,
+   "y": 1265,
+   "w": 40,
+   "h": 84,
+   "hang": [
+    525.5,
+    1271.0
+   ],
+   "behind": true
+  },
+  {
+   "id": "sleeve_L2",
+   "bone": "lowerArmL",
+   "kind": "accessory",
+   "src": "howler/sleeve_L2.png",
+   "x": 508,
+   "y": 1317,
+   "w": 35,
+   "h": 96,
+   "hang": [
+    525.5,
+    1322.8
+   ],
+   "behind": true
+  },
+  {
+   "id": "sleeve_R0",
+   "bone": "lowerArmR",
+   "kind": "accessory",
+   "src": "howler/sleeve_R0.png",
+   "x": 505,
+   "y": 1210,
+   "w": 41,
+   "h": 103,
+   "hang": [
+    525.5,
+    1215.5
+   ],
+   "behind": true
+  },
+  {
+   "id": "sleeve_R1",
+   "bone": "lowerArmR",
+   "kind": "accessory",
+   "src": "howler/sleeve_R1.png",
+   "x": 507,
+   "y": 1265,
+   "w": 40,
+   "h": 84,
+   "hang": [
+    525.5,
+    1271.0
+   ],
+   "behind": true
+  },
+  {
+   "id": "sleeve_R2",
+   "bone": "lowerArmR",
+   "kind": "accessory",
+   "src": "howler/sleeve_R2.png",
+   "x": 508,
+   "y": 1317,
+   "w": 35,
+   "h": 96,
+   "hang": [
+    525.5,
+    1322.8
+   ],
+   "behind": true
   }
  ],
  "poses": {

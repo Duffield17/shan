@@ -49,6 +49,31 @@ def lanyard(ctx, spec):
             {"bone": "torso", "part": "lanyard_card", "svg": card, "hang": [clip[0], clip[1]]}]
 
 
+@drawer("sleeve_strips")
+def sleeve_strips(ctx, spec):
+    """Tattered strips hanging off the back edge of each forearm. Each strip is its own part with a
+    hang point, so the engine can swing it on a spring (secondary motion)."""
+    sk, pal, angles = ctx["sk"], ctx["pal"], ctx["angles"]
+    j = rest_joints(sk)
+    half = sk["capsule"]["lower_limb_width"] / 2 if sk.get("style") == "capsule" else sk["stroke_width"] / 2
+    out = []
+    for side in ("L", "R"):
+        (ex, ey), (wx, wy) = j["elbow" + side], j["wrist" + side]
+        col = pal["sleeve"] if side == "L" else pal.get("sleeve_far", pal["sleeve"])
+        absang = angles.get("torso", 0) + angles.get("upperArm" + side, 0) + angles.get("lowerArm" + side, 0)
+        for i, (t, ln, w) in enumerate(spec["strips"]):
+            ax, ay = ex - half + spec["inset"], ey + (wy - ey) * t
+            jag = spec["jag"] * (1 if i % 2 else -1)
+            d = (f"M {_f(ax - w / 2)} {_f(ay)} L {_f(ax + w / 2)} {_f(ay)} "
+                 f"L {_f(ax + w * 0.2 + jag)} {_f(ay + ln * 0.7)} L {_f(ax + jag * 0.5)} {_f(ay + ln)} "
+                 f"L {_f(ax - w * 0.35)} {_f(ay + ln * 0.62)} Z")
+            svg = (f'<g transform="rotate({_f(-absang)} {_f(ax)} {_f(ay)})"><path d="{d}" fill="{col}" '
+                   f'stroke="{col}" stroke-width="3" stroke-linejoin="round"/></g>')
+            out.append({"bone": "lowerArm" + side, "part": f"sleeve_{side}{i}", "svg": svg,
+                        "hang": [ax, ay], "behind": True})
+    return out
+
+
 def _head(ctx):
     sk = ctx["sk"]
     hx, hy = rest_joints(sk)["head_center"]

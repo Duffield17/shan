@@ -95,12 +95,18 @@ export const sceneSchema = z.object({
     brain: z.enum(["shambler", "howler"]).optional(),
     pose: z.string().optional(),
   }).strict()).min(1),
-  camera: z.object({ x: z.number(), y: z.number(), zoom: z.number().positive() }).strict().optional(),
+  camera: z.object({ x: z.number(), y: z.number(), zoom: z.number().positive(), handheld: z.number().min(0).optional(),
+    move: z.enum(["pushIn", "drift", "hold"]).optional() }).strict().optional(),
 }).strict();
 
 export type Scene = z.infer<typeof sceneSchema>;
 
 const at = { t: z.number().min(0).optional(), f: z.number().int().min(0).optional() };
+const camMove = {
+  move: z.enum(["pushIn", "drift", "hold", "snapZoom"]).optional(),   // continuous move for the shot (default: config)
+  ease: z.string().optional(),                                       // camera ease preset (camSoft, camSnap, or any motion preset)
+  handheld: z.number().min(0).optional(),                            // handheld micro-shake multiplier (0 = locked off)
+};
 export const timelineEventSchema = z.discriminatedUnion("do", [
   z.object({ ...at, do: z.literal("moveTo"), who: z.string(), x: z.number(), lane: z.string().optional(), gait: z.string().optional() }).strict(),
   z.object({ ...at, do: z.literal("action"), who: z.string(), action: z.string(), target: z.string() }).strict(),
@@ -116,7 +122,9 @@ export const timelineEventSchema = z.discriminatedUnion("do", [
   z.object({ ...at, do: z.literal("noise"), pos: vec, radius: z.number().positive(), source: z.string().optional() }).strict(),
   z.object({ ...at, do: z.literal("cue"), sound: z.string() }).strict(),
   z.object({ ...at, do: z.literal("camera"), x: z.number().optional(), y: z.number().optional(), focus: z.string().optional(),
-    zoom: z.number().positive().optional(), over: z.number().min(0).default(0) }).strict(),
+    zoom: z.number().positive().optional(), over: z.number().min(0).default(0), ...camMove }).strict(),
+  z.object({ ...at, do: z.literal("cut"), x: z.number().optional(), y: z.number().optional(), focus: z.string().optional(),
+    zoom: z.number().positive().optional(), ...camMove }).strict(),
   z.object({ ...at, do: z.literal("shake"), amp: z.number().min(0), over: z.number().positive() }).strict(),
   z.object({ ...at, do: z.literal("caption"), text: z.string(), until: z.number() }).strict(),
   z.object({ ...at, do: z.literal("choice"), a: z.string(), b: z.string(), until: z.number().optional() }).strict(),

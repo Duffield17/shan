@@ -80,7 +80,7 @@ export function loadTimeline(json: unknown, scene: Scene, fps: number): Timeline
     if ((e.do === "action" || e.do === "trigger") && !its.has(e.target)) errs.push(`${where}: unknown interactable '${e.target}'`);
     if (e.do === "light" && !lights.has(e.id)) errs.push(`${where}: unknown light '${e.id}'`);
     if (e.do === "moveTo" && e.lane && !scene.floor.lanes.some((l) => l.id === e.lane)) errs.push(`${where}: unknown lane '${e.lane}'`);
-    if (e.do === "camera" && e.focus && !chars.has(e.focus)) errs.push(`${where}: unknown focus '${e.focus}'`);
+    if ((e.do === "camera" || e.do === "cut") && e.focus && !chars.has(e.focus)) errs.push(`${where}: unknown focus '${e.focus}'`);
   });
   if (errs.length) throw new SceneError(`timeline has ${errs.length} problem(s):\n${errs.map((e) => "  - " + e).join("\n")}`);
   return tl;

@@ -5,7 +5,7 @@ import { rad } from "../core/math";
 
 export type Angles = Record<string, number>;
 export type Part = { id: string; bone: string; kind: "base" | "accessory"; src: string; x: number; y: number; w: number; h: number;
-  hang?: Vec; showInSlots?: string[] };
+  hang?: Vec; showInSlots?: string[]; behind?: boolean };
 export type Clip = import("../motion/curve").AnyClip;
 export type Rig = {
   id: string; displayName: string; groundY: number; centerX: number; height: number; footCap: number; torsoWidth: number;
@@ -32,13 +32,23 @@ const rotAbout = (d: number, px: number, py: number): M => {
 };
 const apply = (m: M, p: Vec): Vec => [m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]];
 
-/** World positions (rig space, no root offset) of every joint for the given angles. */
-export function fk(rig: Rig, a: Angles): Record<string, Vec> {
+/** Each bone's transform (rig space, no root offset) for the given angles. */
+export function fkMats(rig: Rig, a: Angles): Record<string, M> {
   const mats: Record<string, M> = { root: [1, 0, 0, 1, 0, 0] };
-  const out: Record<string, Vec> = { hip: rig.joints.hip };
   for (const b of rig.bones) {
     const [px, py] = rig.joints[b.pivot];
     mats[b.name] = mul(mats[b.parent], rotAbout(a[b.name] ?? 0, px, py));
+  }
+  return mats;
+}
+/** A rest-pose point carried by a bone, in posed rig space. */
+export function bonePoint(rig: Rig, a: Angles, bone: string, p: Vec, mats = fkMats(rig, a)): Vec { return apply(mats[bone], p); }
+
+/** World positions (rig space, no root offset) of every joint for the given angles. */
+export function fk(rig: Rig, a: Angles): Record<string, Vec> {
+  const mats = fkMats(rig, a);
+  const out: Record<string, Vec> = { hip: rig.joints.hip };
+  for (const b of rig.bones) {
     out[b.end] = apply(mats[b.name], rig.joints[b.end]);
     if (!(b.pivot in out)) out[b.pivot] = apply(mats[b.name], rig.joints[b.pivot]);
   }

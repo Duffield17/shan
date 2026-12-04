@@ -4,7 +4,8 @@
     "characters": 2,
     "secondary": 2,
     "props": 1,
-    "camera": 1
+    "camera": 1,
+    "_doc": "export frames per update. characters: pose drawings (2 = on 2s). secondary: loose-part springs. camera: camera moves. props: physics display, must stay 1 (physics runs every frame)."
   },
   "easing": {
     "default": "easeInOut",
@@ -127,11 +128,16 @@
     "dipEase": "heavy"
   },
   "camera": {
+    "_doc": "Camera is authored separately from character clips (timeline 'camera' and 'cut' events). Every shot gets defaultMove unless the event says move:'hold'.",
     "defaultMove": {
       "type": "pushIn",
       "zoomPerSecond": 0.004
     },
+    "drift": {
+      "pxPerSecond": 6
+    },
     "easing": {
+      "default": "camSoft",
       "camSoft": {
         "bezier": [
           0.45,
@@ -148,6 +154,10 @@
           1.0
         ]
       }
+    },
+    "snapZoom": {
+      "seconds": 0.25,
+      "ease": "camSnap"
     },
     "handheld": {
       "amp": 3,
